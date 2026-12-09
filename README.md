@@ -5,7 +5,7 @@ The Math Learning App is an interactive web application designed to help first-g
 
 ## Features
 - **Home Page**: Introduction to the app and navigation to different sections.
-- **Progress Tracking**: Allows users to view their learning progress and achievements.
+- **Progress and challenges**: First-time activity completions award points. At 2 and 6 points, learners unlock new Mesa de fichas rounds with numbers up to 15 and 20, and can save a badge for each challenge they beat.
 - **Mesa de fichas**: Six short addition and subtraction problems with movable counters and stars for first-try answers.
 - **Number Friends**: A fun, engaging feature that helps children learn numbers through games.
 - **Subtraction Exercises**: Focused practice on subtraction problems, particularly with the number 5.

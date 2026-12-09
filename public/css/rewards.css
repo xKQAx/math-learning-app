@@ -1,0 +1,103 @@
+.reward-path {
+    scroll-margin-top: 1rem;
+    margin: 1.35rem 0 1.6rem;
+    padding: clamp(0.9rem, 3vw, 1.4rem);
+    border: 1px solid #d8dfef;
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.reward-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.7rem;
+}
+.reward-heading h2 { margin: 0 0 0.35rem; font-size: clamp(1.35rem, 5vw, 1.95rem); }
+.reward-heading p { color: var(--muted); margin: 0; }
+.reward-total {
+    text-align: center;
+    min-width: 5rem;
+    padding: 0.4rem;
+    border-radius: 0.7rem;
+    background: #fff0bb;
+    color: #50360f;
+}
+.reward-total strong { display: block; font: 800 clamp(1.55rem, 5vw, 2.35rem)/1 var(--display); }
+.reward-total span { font-size: 0.78rem; font-weight: 650; }
+
+.reward-meter {
+    padding: 0.7rem 0.8rem;
+    margin: 0.8rem 0;
+    border-radius: 0.85rem;
+    background: var(--blue-tint);
+    color: var(--ink);
+}
+.reward-meter p { margin: 0 0 0.35rem; }
+.reward-meter progress { display: block; width: 100%; height: 0.72rem; accent-color: var(--accent); }
+.reward-meter > span { display: inline-block; color: var(--muted); margin-top: 0.3rem; font-size: 0.85rem; }
+
+.reward-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.reward-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 0.85rem;
+    border: 1px solid #cbd5e6;
+    border-radius: 0.95rem;
+    background: #f9fafc;
+}
+.reward-card[data-state="locked"] { border-style: dashed; }
+.reward-card[data-state="open"] { background: var(--blue-tint); border-color: #b9c9f3; }
+.reward-card[data-state="done"] { background: var(--mint); border-color: #afd2c0; }
+.reward-card-top { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem; }
+.reward-stamp {
+    display: inline-grid;
+    place-items: center;
+    width: 2.45rem;
+    aspect-ratio: 1;
+    border-radius: 0.7rem;
+    background: #fff0bb;
+    color: #50360f;
+    font: 800 1.2rem/1 var(--display);
+}
+.reward-state { font-size: 0.78rem; font-weight: 750; color: var(--muted); }
+.reward-card[data-state="open"] .reward-state { color: var(--accent-dark); }
+.reward-card[data-state="done"] .reward-state { color: var(--success); }
+.reward-card h3 { margin: 0.2rem 0 0; font-size: clamp(1.06rem, 4vw, 1.3rem); }
+.reward-card p { margin: 0; color: var(--muted); }
+.reward-card .reward-price { margin-top: auto; padding-top: 0.2rem; font-size: 0.85rem; font-weight: 700; }
+.reward-card .button { min-height: 44px; }
+
+.practice-reward-link {
+    display: inline-block;
+    margin: 0 0.65rem 0.5rem 0;
+    font-weight: 700;
+    text-underline-offset: 0.16em;
+}
+.practice-difficulty {
+    margin: 0 0 0.25rem;
+    color: var(--accent-dark);
+    font-size: 0.83rem;
+    font-weight: 750;
+}
+.practice-access-note {
+    padding: 0.65rem;
+    margin: 0.3rem 0;
+    border-radius: 0.7rem;
+    background: #fff1bd;
+    font-weight: 650;
+}
+
+@media (max-width: 550px) {
+    .reward-cards { grid-template-columns: minmax(0, 1fr); }
+}

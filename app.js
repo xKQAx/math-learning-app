@@ -8,6 +8,7 @@ const progressRoutes = require('./src/routes/progressRoutes');
 const User = require('./src/models/userModel');
 const isAuthenticated = require('./src/middleware/authMiddleware');
 const lessons = require('./src/lessons');
+const { challenges, lessonPoints, pointsFor } = require('./src/challenges');
 
 const { MONGODB_URI, SESSION_SECRET, TRUST_PROXY, VERCEL } = process.env;
 const accountsEnabled = Boolean(MONGODB_URI && SESSION_SECRET);
@@ -21,7 +22,8 @@ app.set('view engine', 'ejs');
 app.engine('ejs', require('ejs').renderFile);
 app.set('views', path.join(__dirname, 'src', 'views'));
 app.locals.accountsEnabled = accountsEnabled;
-app.locals.maxPoints = Array.from(lessons.values()).reduce((sum, lesson) => sum + lesson.points, 0);
+app.locals.challenges = challenges;
+app.locals.lessonPoints = lessonPoints;
 
 app.use((req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
@@ -93,22 +95,24 @@ if (accountsEnabled) {
 
 const requireAccount = accountsEnabled ? [isAuthenticated] : [];
 for (const page of lessons.keys()) {
-    app.get('/' + page, ...requireAccount, (req, res) => res.render(page));
+    if (page !== 'practice') app.get('/' + page, ...requireAccount, (req, res) => res.render(page));
 }
 
-const progressViews = accountsEnabled ? ['progress', 'loggedHome', 'games'] : ['progress', 'games'];
+const progressViews = accountsEnabled ? ['progress', 'loggedHome', 'games', 'practice'] : ['progress', 'games', 'practice'];
 for (const view of progressViews) {
     app.get('/' + view, ...requireAccount, async (req, res, next) => {
-        const completed = res.locals.user ? await User.findById(res.locals.user._id).select('username completedLessons') : null;
+        const completed = res.locals.user ?
+            await User.findById(res.locals.user._id).select('username completedLessons completedChallenges') : null;
         if (res.locals.user && !completed) {
             return req.session.destroy(error => {
                 if (error) return next(error);
                 res.clearCookie('connect.sid').redirect('/login');
             });
         }
-        const completedLessons = completed?.completedLessons || [];
-        const points = completedLessons.reduce((sum, id) => sum + (lessons.get(id)?.points || 0), 0);
-        res.render(view, { user: completed, completedLessons, lessons, points });
+        const completedLessons = Array.from(new Set(completed?.completedLessons || [])).filter(id => lessons.has(id));
+        const completedChallenges = completed?.completedChallenges || [];
+        const points = pointsFor(completedLessons);
+        res.render(view, { user: completed, completedLessons, completedChallenges, lessons, points });
     });
 }
 

@@ -1,19 +1,20 @@
-import { loadLocalProgress, resetLocalProgress } from './localProgress.js';
+import { resetLocalProgress } from './localProgress.js';
+import { renderRewardPath } from './rewards.js';
 
 const resetButton = document.getElementById('reset-progress');
 const dialog = document.getElementById('reset-dialog');
 const form = document.getElementById('reset-form');
 const status = document.getElementById('reset-status');
 const localMode = document.body.hasAttribute('data-local-progress');
+const { points, lessonPoints, completedLessons } = renderRewardPath();
 
 if (localMode) {
-    const completed = loadLocalProgress();
-    let points = 0;
     let count = 0;
     for (const lesson of document.querySelectorAll('[data-lesson-id]')) {
-        if (!completed.has(lesson.dataset.lessonId)) continue;
-        lesson.hidden = false;
-        points += Number(lesson.dataset.lessonPoints);
+        if (!completedLessons.has(lesson.dataset.lessonId)) continue;
+        const award = lesson.querySelector('.lesson-award');
+        award.dataset.earned = 'true';
+        award.textContent = `${lessonPoints[lesson.dataset.lessonId]} puntos ganados`;
         count++;
     }
     document.getElementById('completed-count').textContent = count;

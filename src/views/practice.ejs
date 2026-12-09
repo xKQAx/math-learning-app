@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
     <link rel="stylesheet" href="/css/tiles.css">
+    <link rel="stylesheet" href="/css/rewards.css">
 </head>
 <body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
@@ -16,10 +17,14 @@
         <section class="practice-intro">
             <h1>Mesa de fichas</h1>
             <p>Junta o quita fichas y elige el número que queda.</p>
+            <a class="practice-reward-link" href="#retos">Ver retos y desbloqueos ↓</a>
+            <a class="practice-reward-link" id="back-to-basics" href="/practice" hidden>Jugar hasta 10</a>
+            <p id="practice-access-note" class="practice-access-note" role="status" hidden></p>
         </section>
         <section class="practice-card tile-stage" aria-label="Ronda de sumas y restas">
             <div class="round-header">
                 <div>
+                    <p id="practice-difficulty" class="practice-difficulty">Sumas y restas hasta 10</p>
                     <p id="practice-count" class="round-count"></p>
                     <div class="round-track" id="round-track" aria-hidden="true"></div>
                     <progress id="practice-progress" class="sr-only" value="0" max="6" aria-label="Operaciones resueltas"></progress>
@@ -64,6 +69,7 @@
                 <p role="status" data-progress-status></p>
             </div>
         </section>
+        <%- include('partials/rewardPath') %>
     </main>
 
     <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>

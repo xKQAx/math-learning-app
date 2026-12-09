@@ -5,6 +5,9 @@
                 <span class="game-symbol" aria-hidden="true"><%= lesson.symbol %></span>
                 <h3><%= lesson.title %></h3>
                 <p><%= lesson.description %></p>
+                <span class="game-points" data-points="<%= lesson.points %>" data-earned="<%= completedLessons.includes(id) %>">
+                    <%= completedLessons.includes(id) ? lesson.points + ' puntos ganados' : '+' + lesson.points + ' al completar' %>
+                </span>
                 <span class="game-action">
                     <%= completedLessons.includes(id) ? 'Volver a jugar' : 'Empezar' %>
                     <span aria-hidden="true">↗</span>

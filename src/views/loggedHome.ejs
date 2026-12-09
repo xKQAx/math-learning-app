@@ -23,15 +23,15 @@
                     <p class="hero-lead">Siguiente actividad: <strong><%= nextLesson[1].title %></strong></p>
                     <a class="button button-primary" href="/<%= nextLesson[0] %>"><%= points > 0 ? 'Continuar' : 'Empezar' %> <span aria-hidden="true">↗</span></a>
                 <% } else { %>
-                    <p class="hero-lead">¡Completaste las cuatro actividades! Puedes volver a jugar cuando quieras.</p>
-                    <a class="button button-primary" href="/games">Volver a jugar <span aria-hidden="true">↗</span></a>
+                    <p class="hero-lead">¡Completaste las cuatro actividades! Tus puntos ya abrieron los retos de la Mesa de fichas.</p>
+                    <a class="button button-primary" href="/progress#retos">Ver mis retos <span aria-hidden="true">↗</span></a>
                 <% } %>
             </div>
             <a class="dashboard-stats" href="/progress">
                 <span class="dashboard-stats-title">Tu progreso <span aria-hidden="true">↗</span></span>
                 <span class="dashboard-stats-grid">
                     <span><strong><%= lessons.size - pending.length %>/<%= lessons.size %></strong> Actividades</span>
-                    <span><strong><%= points %></strong> Puntos</span>
+                    <span><strong><%= points %></strong> Puntos para retos</span>
                 </span>
             </a>
         </section>

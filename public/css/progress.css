@@ -40,6 +40,10 @@
 }
 .lesson-item a { font-weight: 750; text-underline-offset: 0.18em; }
 .lesson-item span { color: var(--muted); }
+.lesson-item .lesson-award[data-earned="true"] {
+    color: var(--success);
+    font-weight: 700;
+}
 .progress-actions, .reset-dialog form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .reset-dialog {
     width: min(27rem, 100% - 2rem);

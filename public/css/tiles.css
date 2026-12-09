@@ -91,6 +91,9 @@
 .tile-tray-pieces:empty {
     place-content: center;
 }
+.tile-board[data-extended="true"] .tile-tray-pieces {
+    --chip-size: clamp(1.5rem, 5.8vw, 2.25rem);
+}
 .tile-tray-pieces:empty::after {
     background: #f3f5fd;
     width: var(--chip-size);

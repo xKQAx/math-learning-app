@@ -1,0 +1,48 @@
+<%
+    const nextChallenge = challenges.find(challenge => points < challenge.points);
+    const goal = nextChallenge?.points || challenges.at(-1).points;
+    const remaining = challenges.filter(challenge => !completedChallenges.includes(challenge.id)).length;
+    const pointGap = goal - points;
+    const meterMax = nextChallenge ? goal : challenges.length;
+    const meterValue = nextChallenge ? points : challenges.length - remaining;
+%>
+<section id="retos" class="reward-path" aria-labelledby="reward-title" data-earned-points="<%= points %>"
+    data-lesson-points="<%= JSON.stringify(lessonPoints) %>">
+    <div class="reward-heading">
+        <div>
+            <h2 id="reward-title">Ruta de retos</h2>
+            <p>Los puntos abren retos en la Mesa de fichas. Desbloquearlos conserva todos tus puntos.</p>
+        </div>
+        <div class="reward-total">
+            <strong data-open-rewards><%= challenges.filter(challenge => points >= challenge.points).length %>/<%= challenges.length %></strong>
+            <span>retos abiertos</span>
+        </div>
+    </div>
+    <div class="reward-meter">
+        <p data-next-reward><% if (nextChallenge) { %>Falta<%= pointGap === 1 ? '' : 'n' %> <%= pointGap %> <%= pointGap === 1 ? 'punto' : 'puntos' %> para abrir <strong><%= nextChallenge.title %></strong>.<% } else { %><%= remaining === 0 ? '¡Superaste los dos retos!' : 'Ya tienes los dos retos desbloqueados.' %><% } %></p>
+        <progress data-reward-meter aria-label="<%= nextChallenge ? 'Puntos hacia el próximo reto' : 'Retos superados' %>" value="<%= meterValue %>" max="<%= meterMax %>"></progress>
+        <span data-reward-meter-text><%= meterValue %> de <%= meterMax %> <%= nextChallenge ? 'puntos' : 'retos superados' %></span>
+    </div>
+    <ul class="reward-cards">
+        <% for (const challenge of challenges) { %>
+            <%
+                const unlocked = points >= challenge.points;
+                const beaten = completedChallenges.includes(challenge.id);
+                const state = unlocked ? (beaten ? 'done' : 'open') : 'locked';
+            %>
+            <li class="reward-card" data-challenge-id="<%= challenge.id %>" data-min="<%= challenge.min %>"
+                data-limit="<%= challenge.limit %>" data-required-points="<%= challenge.points %>"
+                data-completed="<%= beaten %>" data-state="<%= state %>">
+                <div class="reward-card-top">
+                    <span class="reward-stamp" aria-hidden="true"><%= challenge.limit %></span>
+                    <span class="reward-state"><%= state === 'done' ? '★ Superado' : unlocked ? 'Disponible' : 'Por desbloquear' %></span>
+                </div>
+                <h3><%= challenge.title %></h3>
+                <p><%= challenge.description %></p>
+                <p class="reward-price"><%= challenge.points %> puntos para desbloquear</p>
+                <a class="button button-primary" data-play-challenge href="/practice?reto=<%= challenge.id %>"
+                    aria-label="Jugar: <%= challenge.title %>"<% if (!unlocked) { %> hidden<% } %>><%= beaten ? 'Volver a jugar' : 'Jugar reto' %></a>
+            </li>
+        <% } %>
+    </ul>
+</section>

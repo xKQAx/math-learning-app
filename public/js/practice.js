@@ -1,12 +1,18 @@
 import { pickAnswerTile, renderAnswerTiles } from './answerTiles.js';
+import { renderRewardPath } from './rewards.js';
 
 const totalExercises = 6;
+const { rewards } = renderRewardPath();
+const requested = new URLSearchParams(window.location.search).get('reto');
+const selected = rewards.find(reward => reward.id === requested);
+const challenge = selected?.unlocked ? selected : null;
+const { min, limit } = challenge || { min: 1, limit: 10 };
 const additions = [];
 const subtractions = [];
-for (let first = 1; first <= 10; first++) {
+for (let first = 1; first <= limit; first++) {
     for (let second = 1; second <= first; second++) {
-        if (first + second <= 10) additions.push([first, '+', second]);
-        subtractions.push([first, '−', second]);
+        if (first + second >= min && first + second <= limit) additions.push([first, '+', second]);
+        if (first >= min) subtractions.push([first, '−', second]);
     }
 }
 
@@ -29,6 +35,18 @@ const options = document.getElementById('practice-options');
 const next = document.getElementById('practice-next');
 const finish = document.getElementById('practice-finish');
 const hint = document.getElementById('practice-hint-toggle');
+const difficulty = document.getElementById('practice-difficulty');
+const accessNote = document.getElementById('practice-access-note');
+if (challenge) {
+    difficulty.textContent = challenge.title;
+    board.dataset.extended = 'true';
+    finish.dataset.challengeId = challenge.id;
+    finish.textContent = 'Guardar reto superado';
+    document.getElementById('back-to-basics').hidden = false;
+} else if (selected) {
+    accessNote.textContent = `Este reto se desbloquea con ${selected.requiredPoints} puntos. Por ahora estás jugando hasta 10.`;
+    accessNote.hidden = false;
+}
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const steps = Array.from({ length: totalExercises }, () => document.createElement('span'));
 track.replaceChildren(...steps);
@@ -118,7 +136,7 @@ function showExercise(focus = true) {
 
     const expected = adding ? first + second : first - second;
     const minOption = Math.max(0, expected - 3);
-    const countOptions = Math.min(10, expected + 3) - minOption + 1;
+    const countOptions = Math.min(limit, expected + 3) - minOption + 1;
     const alternatives = Array.from({ length: countOptions }, (_, index) => minOption + index)
         .filter(value => value !== expected);
     renderAnswerTiles(options, shuffle([expected, ...shuffle(alternatives).slice(0, 3)]));

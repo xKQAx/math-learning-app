@@ -6,13 +6,14 @@
     <title>Tu progreso · MathPlay</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/progress.css">
+    <link rel="stylesheet" href="/css/rewards.css">
 </head>
 <body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
     <main class="progress-page">
         <section class="progress-summary">
             <h1>Tu progreso</h1>
-            <p>Completa las actividades para conseguir hasta <strong><%= maxPoints %> puntos</strong>.</p>
+            <p>Cada actividad da puntos la primera vez que la completas. Las estrellas indican tus aciertos en una ronda.</p>
             <% if (!accountsEnabled) { %><p>El progreso se guarda solo en este navegador.</p><% } %>
             <div class="progress-cards">
                 <div class="progress-card">
@@ -25,22 +26,17 @@
                 </div>
             </div>
         </section>
+        <%- include('partials/rewardPath') %>
         <section class="lessons">
-            <h2>Lecciones guardadas</h2>
+            <h2>Actividades y puntos</h2>
+            <p id="empty-progress"<% if (completedLessons.length) { %> hidden<% } %>>No has completado ninguna lección aún.</p>
             <ul class="lessons-list">
-                <% for (const id of accountsEnabled ? completedLessons : lessons.keys()) { %>
-                    <% const lesson = lessons.get(id); %>
-                    <li class="lesson-item"<% if (!accountsEnabled) { %> data-lesson-id="<%= id %>" data-lesson-points="<%= lesson.points %>" hidden<% } %>>
-                        <% if (lesson) { %>
-                            <a href="/<%= id %>"><%= lesson.title %> <span aria-hidden="true">↗</span></a>
-                            <span><%= lesson.points %> puntos</span>
-                        <% } else { %>
-                            <span><%= id %></span>
-                        <% } %>
+                <% for (const [id, lesson] of lessons) { %>
+                    <% const earned = completedLessons.includes(id); %>
+                    <li class="lesson-item" data-lesson-id="<%= id %>">
+                        <a href="/<%= id %>"><%= lesson.title %> <span aria-hidden="true">↗</span></a>
+                        <span class="lesson-award" data-earned="<%= earned %>"><%= earned ? lesson.points + ' puntos ganados' : '+' + lesson.points + ' al completar' %></span>
                     </li>
-                <% } %>
-                <% if (!completedLessons.length) { %>
-                    <li class="lesson-item empty" id="empty-progress">No has completado ninguna lección aún.</li>
                 <% } %>
             </ul>
         </section>
@@ -53,7 +49,7 @@
     </main>
     <dialog id="reset-dialog" class="reset-dialog" aria-labelledby="reset-title">
         <h2 id="reset-title">¿Reiniciar el progreso?</h2>
-        <p>Se borrarán los puntos y las lecciones <%= accountsEnabled ? 'de tu cuenta' : 'de este navegador' %>.</p>
+        <p>Se borrarán los puntos, las lecciones y los retos superados <%= accountsEnabled ? 'de tu cuenta' : 'de este navegador' %>.</p>
         <form method="dialog" id="reset-form">
             <button class="button button-quiet" value="cancel" autofocus>Cancelar</button>
             <button class="button button-danger" value="reset">Borrar progreso</button>
