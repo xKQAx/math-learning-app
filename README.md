@@ -6,7 +6,7 @@ The Math Learning App is an interactive web application designed to help first-g
 ## Features
 - **Home Page**: Introduction to the app and navigation to different sections.
 - **Progress Tracking**: Allows users to view their learning progress and achievements.
-- **Practice Exercises**: Interactive math problems for addition and subtraction.
+- **Mesa de fichas**: Six short addition and subtraction problems with movable counters and stars for first-try answers.
 - **Number Friends**: A fun, engaging feature that helps children learn numbers through games.
 - **Subtraction Exercises**: Focused practice on subtraction problems, particularly with the number 5.
 - **Differences Between Numbers**: Exercises that help children understand the concept of differences.

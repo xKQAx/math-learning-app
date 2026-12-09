@@ -6,43 +6,69 @@
     <title>Práctica de Sumas y Restas</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
+    <link rel="stylesheet" href="/css/tiles.css">
 </head>
 <body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
 
-    <main class="practice-page">
-        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/games">Juegos</a><span aria-hidden="true">/</span><span>Práctica</span></nav>
+    <main class="practice-page tile-game">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/games">Juegos</a><span aria-hidden="true">/</span><span>Mesa de fichas</span></nav>
         <section class="practice-intro">
-            <h1>Práctica de sumas y restas</h1>
-            <p>Resuelve seis operaciones. Usa la pista para ver cada operación con fichas.</p>
+            <h1>Mesa de fichas</h1>
+            <p>Junta o quita fichas y elige el número que queda.</p>
         </section>
-        <section class="practice-card" aria-label="Ejercicios de práctica">
-            <div class="practice-progress">
-                <p id="practice-count"></p>
-                <progress id="practice-progress" value="0" max="6" aria-label="Operaciones resueltas"></progress>
-            </div>
-            <form id="practice-form">
-                <div class="practice-equation">
-                    <label for="practice-answer" id="practice-question"></label>
-                    <input id="practice-answer" type="number" inputmode="numeric" min="0" max="20" required>
+        <section class="practice-card tile-stage" aria-label="Ronda de sumas y restas">
+            <div class="round-header">
+                <div>
+                    <p id="practice-count" class="round-count"></p>
+                    <div class="round-track" id="round-track" aria-hidden="true"></div>
+                    <progress id="practice-progress" class="sr-only" value="0" max="6" aria-label="Operaciones resueltas"></progress>
                 </div>
-                <button class="practice-button" type="submit">Comprobar</button>
-            </form>
-            <p id="practice-feedback" role="status"></p>
-            <button id="practice-hint-toggle" class="button button-quiet" type="button" aria-expanded="false" aria-controls="practice-hint">Ver pista</button>
-            <div id="practice-hint" class="practice-hint" hidden>
-                <p id="practice-hint-text"></p>
-                <div id="practice-hint-counters" class="hint-counters" aria-hidden="true"></div>
+                <p class="round-score" title="Ganas una estrella por cada acierto al primer intento">
+                    <span aria-hidden="true">★</span> <strong id="practice-stars">0</strong> estrellas
+                </p>
             </div>
-            <button id="practice-next" class="practice-button" type="button" hidden>Siguiente ejercicio</button>
-            <button id="practice-finish" class="practice-button" type="button" data-complete-lesson="practice" hidden disabled>Finalizar lección</button>
-            <p role="status" data-progress-status></p>
+            <div id="practice-play">
+                <div id="tile-board" class="tile-board">
+                    <h2 class="tile-equation" id="practice-question" tabindex="-1"></h2>
+                    <div class="tile-zones">
+                        <div class="tile-tray">
+                            <h3 id="tile-left-label"></h3>
+                            <div class="tile-tray-pieces" id="tile-left" role="group" aria-labelledby="tile-left-label"></div>
+                        </div>
+                        <span class="tile-arrow" aria-hidden="true">→</span>
+                        <div class="tile-tray">
+                            <h3 id="tile-right-label"></h3>
+                            <div class="tile-tray-pieces" id="tile-right" role="group" aria-labelledby="tile-right-label"></div>
+                        </div>
+                    </div>
+                    <p id="tile-instructions" class="tile-instructions"></p>
+                    <p id="tile-count" class="sr-only" role="status"></p>
+                    <button id="practice-hint-toggle" class="tile-hint" type="button">Mostrar jugada <span aria-hidden="true">↗</span></button>
+                </div>
+                <div class="tile-answer-area">
+                    <p id="practice-options-label">Elige el resultado</p>
+                    <div id="practice-options" class="answer-tiles" role="group" aria-labelledby="practice-options-label"></div>
+                    <p class="tile-feedback" id="practice-feedback" role="status"></p>
+                    <button id="practice-next" class="button button-primary" type="button" hidden>Siguiente ejercicio <span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+            <div id="practice-done" class="tile-victory" hidden>
+                <span class="victory-mark" aria-hidden="true">★</span>
+                <h2>¡Ronda completa!</h2>
+                <p id="practice-summary"></p>
+                <div class="victory-actions">
+                    <button id="practice-finish" class="button button-primary" type="button" data-complete-lesson="practice">Guardar progreso</button>
+                    <button id="practice-replay" class="button button-quiet" type="button" data-save-lock>Jugar otra ronda</button>
+                </div>
+                <p role="status" data-progress-status></p>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
-    <script src="/js/practice.js"></script>
+    <script type="module" src="/js/practice.js"></script>
     <script type="module" src="/js/completeLesson.js"></script>
 </body>
 </html>

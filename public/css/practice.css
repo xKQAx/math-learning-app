@@ -43,57 +43,6 @@
     accent-color: var(--accent);
 }
 
-.practice-equation {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.6rem;
-    max-width: 29rem;
-    margin: 1rem auto 1.2rem;
-    padding: clamp(0.6rem, 3vw, 1.65rem);
-    border-radius: 1rem;
-    background: var(--blue-tint);
-    font: 750 clamp(1.65rem, 7.5vw, 2.75rem)/1.2 var(--display);
-}
-
-.practice-equation input {
-    box-sizing: border-box;
-    width: 4.3rem;
-    min-height: 3.1rem;
-    padding: 0.25rem;
-    border: 2px solid #91a7e4;
-    border-radius: 0.65rem;
-    text-align: center;
-    font-size: inherit;
-}
-
-.practice-button {
-    padding: 0.7rem 1.1rem;
-    min-height: 44px;
-    border: 0;
-    border-radius: 0.7rem;
-    background: var(--accent);
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 160ms ease;
-}
-
-.practice-button:hover {
-    background: var(--accent-dark);
-}
-
-#practice-feedback,
-#feedback {
-    min-height: 1.6em;
-    margin: 0.75rem 0;
-}
-
-.practice-button:disabled {
-    opacity: 0.55;
-    cursor: default;
-}
-
 .subtraction-circles {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -108,21 +57,24 @@
     justify-self: center;
     border: 2px solid var(--accent-dark);
     border-radius: 50%;
-    background: var(--accent);
+    background: radial-gradient(circle at 32% 26%, #789eff, #3864de 66%, #2b55c6);
+    box-shadow: inset 0 -3px #183b9c70, 0 2px 3px #203d7735;
     cursor: pointer;
-    transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+    transition: border-color 180ms ease, opacity 180ms ease, transform 180ms ease;
 }
+
+.subtraction-circle:enabled:hover { transform: translateY(-2px); }
 
 .subtraction-circle.hinted {
     border-color: #99690b;
     background: #ffd979;
 }
 
-.subtraction-circle:disabled {
+.subtraction-circle[aria-pressed="true"] {
     background: transparent;
-    opacity: 0.45;
+    box-shadow: none;
+    opacity: 0.58;
     border-style: dashed;
-    cursor: default;
 }
 
 .practice-tools {
@@ -145,23 +97,8 @@
 #result {
     font-size: 1.2rem;
     font-weight: 700;
+    margin: 0.85rem 0 0.45rem;
 }
 
+#subtraction-hint:empty { display: none; }
 .practice-tools button:hover { background: var(--blue-tint); }
-.practice-hint {
-    padding: 0.75rem 0.6rem;
-    margin: 0.65rem auto;
-    border-radius: 0.8rem;
-    background: var(--peach);
-    animation: reveal 220ms ease-out both;
-}
-
-.practice-hint p { margin: 0 0 0.55rem; }
-.hint-counters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.26rem; }
-.hint-counters span { display: block; width: 1rem; height: 1rem; border-radius: 50%; background: var(--accent); }
-.hint-counters .chip-added { background: #b95012; }
-.hint-counters .chip-removed { background: transparent; border: 2px dashed #875242; }
-
-.practice-card:has([data-result="correct"]) .practice-equation { background: var(--mint); }
-.practice-card :is(#practice-finish, #completeLessonButton):not([hidden]) { animation: reveal 220ms ease-out both; }
-@keyframes reveal { from { opacity: 0; transform: translateY(4px); } }

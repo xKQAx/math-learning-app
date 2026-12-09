@@ -6,49 +6,54 @@
     <title>Ejercicios de Restas</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
+    <link rel="stylesheet" href="/css/tiles.css">
 </head>
 <body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
 
-    <main class="practice-page">
+    <main class="practice-page tile-game">
         <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/games">Juegos</a><span aria-hidden="true">/</span><span>Restas con el 5</span></nav>
         <section class="practice-intro">
             <h1>Restas con el 5</h1>
-            <p>Quita círculos para comprobar cuánto queda y escribe el resultado.</p>
+            <p>Toca las fichas para quitarlas o devolverlas y elige cuántas quedan.</p>
         </section>
 
-        <section class="practice-card" aria-label="Ejercicios de resta">
+        <section class="practice-card tile-stage" aria-label="Ejercicios de resta">
             <div class="practice-progress">
                 <p id="subtraction-count"></p>
                 <progress id="subtraction-progress" value="0" max="6" aria-label="Restas resueltas"></progress>
             </div>
             <div id="current-exercise">
-                <form id="subtraction-form">
-                    <div class="practice-equation">
-                        <label for="user-answer" id="subtraction-question"></label>
-                        <input type="number" id="user-answer" inputmode="numeric" min="0" max="5" required>
+                <div class="tile-board subtraction-board">
+                    <h2 class="tile-equation" id="subtraction-question" tabindex="-1"></h2>
+                    <div id="subtraction-circles" class="subtraction-circles" role="group" aria-label="Fichas que puedes quitar o devolver"></div>
+                    <p id="result" role="status"></p>
+                    <p id="subtraction-hint" role="status"></p>
+                    <div class="practice-tools">
+                        <button id="reset-exercise" type="button">Reiniciar fichas</button>
+                        <button id="show-hint" type="button">Ver pista</button>
+                        <button id="auto-solve" type="button">Mostrar jugada</button>
                     </div>
-                    <button id="next-exercise" class="practice-button" disabled>Siguiente ejercicio</button>
-                </form>
-                <p id="feedback" role="status"></p>
-                <div id="subtraction-circles" class="subtraction-circles" role="group" aria-label="Círculos que puedes quitar"></div>
-                <p id="result" role="status"></p>
-                <p id="subtraction-hint" role="status"></p>
-                <div class="practice-tools">
-                    <button id="reset-exercise" type="button">Reiniciar</button>
-                    <button id="show-hint" type="button">Mostrar pista</button>
-                    <button id="auto-solve" type="button">Resolver paso a paso</button>
+                </div>
+                <div class="tile-answer-area">
+                    <p id="subtraction-options-label">¿Cuántas fichas quedan?</p>
+                    <div id="subtraction-options" class="answer-tiles six-tiles" role="group" aria-labelledby="subtraction-options-label"></div>
+                    <p id="feedback" class="tile-feedback" role="status"></p>
+                    <button id="next-exercise" class="button button-primary" type="button" hidden>Siguiente ejercicio <span aria-hidden="true">→</span></button>
                 </div>
             </div>
-            <p id="subtraction-done" hidden>¡Has completado todos los ejercicios!</p>
-            <button id="completeLessonButton" class="practice-button" type="button" hidden data-complete-lesson="subtraction">Finalizar lección</button>
-            <p role="status" data-progress-status></p>
+            <div id="subtraction-done" class="tile-victory" hidden>
+                <span class="victory-mark" aria-hidden="true">★</span>
+                <h2>¡Seis restas resueltas!</h2>
+                <button id="completeLessonButton" class="button button-primary" type="button" data-complete-lesson="subtraction">Guardar progreso</button>
+                <p role="status" data-progress-status></p>
+            </div>
         </section>
     </main>
 
     <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
-    <script src="/js/subtraction.js"></script>
+    <script type="module" src="/js/subtraction.js"></script>
     <script type="module" src="/js/completeLesson.js"></script>
 </body>
 </html>

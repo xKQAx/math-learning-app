@@ -5,7 +5,9 @@ document.addEventListener('click', async event => {
     if (!button || button.disabled) return;
 
     const status = document.querySelector('[data-progress-status]');
+    const locked = Array.from(button.parentElement.querySelectorAll('[data-save-lock]:enabled'));
     button.disabled = true;
+    locked.forEach(control => { control.disabled = true; });
     status.textContent = 'Guardando progreso…';
     try {
         if (document.body.hasAttribute('data-local-progress')) {
@@ -27,5 +29,6 @@ document.addEventListener('click', async event => {
     } catch {
         status.textContent = 'No se pudo guardar el progreso. Inténtalo de nuevo.';
         button.disabled = false;
+        locked.forEach(control => { control.disabled = false; });
     }
 });
