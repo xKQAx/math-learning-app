@@ -22,7 +22,7 @@
                 <% if (user) { %>
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <div class="user-menu">
@@ -38,13 +38,29 @@
     </header>
 
     <main>
-
+        <section class="intro-section">
+            <h1>Práctica de sumas y restas</h1>
+            <p>Resuelve seis operaciones. Puedes volver a intentar cada respuesta.</p>
+        </section>
+        <section class="intro-section">
+            <p id="practice-count"></p>
+            <form id="practice-form">
+                <label for="practice-answer" id="practice-question"></label>
+                <input id="practice-answer" type="number" inputmode="numeric" min="0" max="20" required>
+                <button class="exercise-btn" type="submit">Comprobar</button>
+            </form>
+            <p id="practice-feedback" role="status"></p>
+            <button id="practice-next" class="exercise-btn" type="button" hidden>Siguiente ejercicio</button>
+            <button id="practice-finish" class="exercise-btn" type="button" data-complete-lesson="practice" hidden disabled>Finalizar lección</button>
+            <p role="status" data-progress-status></p>
+        </section>
     </main>
 
     <footer>
         <p>&copy; 2023 Aplicación de Aprendizaje Matemático</p>
     </footer>
 
-    <script src="/js/main.js"></script>
+    <script src="/js/practice.js"></script>
+    <script src="/js/completeLesson.js"></script>
 </body>
 </html>

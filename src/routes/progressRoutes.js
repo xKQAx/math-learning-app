@@ -1,25 +1,17 @@
 const express = require('express');
-const router = express.Router();
 const progressController = require('../controllers/progressController');
-const isAuthenticated = require('../middleware/authMiddleware');
-const User = require('../models/userModel');
 
-// Ruta para completar una lección
-router.post('/progress/complete', progressController.completeLesson);
+const router = express.Router();
 
-// Ruta para reiniciar el progreso
-router.post('/progress/reset', progressController.resetProgress);
-
-router.post('/deleteLesson', isAuthenticated, async (req, res) => {
-    console.log('Petición para eliminar lección:', req.body.lesson);
-    const userId = req.session.user._id;
-    const lesson = req.body.lesson;
-    try {
-        await User.findByIdAndUpdate(userId, { $pull: { completedLessons: lesson } });
-        res.status(200).json({ message: 'Lección eliminada' });
-    } catch (error) {
-        res.status(500).json({ message: 'Error al eliminar la lección' });
+function requireSession(req, res, next) {
+    if (!req.session.user) {
+        return res.status(401).json({ message: 'Inicia sesión para modificar tu progreso.' });
     }
-});
+    next();
+}
+
+router.post('/progress/complete', requireSession, progressController.completeLesson);
+router.post('/progress/reset', requireSession, progressController.resetProgress);
+router.post('/deleteLesson', requireSession, progressController.deleteLesson);
 
 module.exports = router;

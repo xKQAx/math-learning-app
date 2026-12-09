@@ -1,69 +1,47 @@
-const ProgressModel = require('../models/progressModel');
-const User = require('../models/userModel'); // Modelo del usuario
+const User = require('../models/userModel');
+const lessons = require('../lessons');
 
-// Function to get user progress
-exports.getUserProgress = async (req, res) => {
-    try {
-        const userId = req.params.userId;
-        const progressData = await ProgressModel.findByUserId(userId);
-        
-        if (!progressData) {
-            return res.status(404).json({ message: 'Progress data not found' });
-        }
-        
-        res.status(200).json(progressData);
-    } catch (error) {
-        res.status(500).json({ message: 'Error retrieving progress data', error });
+async function completeLesson(req, res) {
+    const { lessonId } = req.body || {};
+    if (!lessons.has(lessonId)) {
+        return res.status(400).json({ message: 'Lección inválida.' });
     }
-};
 
-// Function to update user progress
-exports.updateUserProgress = async (req, res) => {
-    try {
-        const userId = req.params.userId;
-        const updatedData = req.body;
-        
-        const updatedProgress = await ProgressModel.updateProgress(userId, updatedData);
-        
-        if (!updatedProgress) {
-            return res.status(404).json({ message: 'Progress data not found for update' });
-        }
-        
-        res.status(200).json({ message: 'Progress updated successfully', updatedProgress });
-    } catch (error) {
-        res.status(500).json({ message: 'Error updating progress data', error });
+    const result = await User.updateOne(
+        { _id: req.session.user._id },
+        { $addToSet: { completedLessons: lessonId } }
+    );
+    if (!result.matchedCount) {
+        return res.status(404).json({ message: 'Usuario no encontrado.' });
     }
-};
+    res.json({ message: 'Lección completada.' });
+}
 
-const completeLesson = async (req, res) => {
-    const { lessonId } = req.body;
-    const userId = req.session.user._id; // ID del usuario logueado
-
-    try {
-        // Actualizar el progreso del usuario en la base de datos
-        await User.findByIdAndUpdate(userId, {
-            $addToSet: { completedLessons: lessonId } // Agrega la lección al progreso si no está ya
-        });
-
-        res.status(200).json({ message: 'Lección completada' });
-    } catch (error) {
-        console.error('Error al actualizar el progreso:', error);
-        res.status(500).json({ message: 'Error al actualizar el progreso' });
+async function resetProgress(req, res) {
+    const result = await User.updateOne(
+        { _id: req.session.user._id },
+        { $set: { completedLessons: [] } }
+    );
+    if (!result.matchedCount) {
+        return res.status(404).json({ message: 'Usuario no encontrado.' });
     }
-};
+    res.json({ message: 'Progreso reiniciado.' });
+}
 
-const resetProgress = async (req, res) => {
-    const userId = req.session.user._id; // ID del usuario logueado
-
-    try {
-        // Reiniciar el progreso del usuario en la base de datos
-        await User.findByIdAndUpdate(userId, { completedLessons: [] });
-
-        res.status(200).json({ message: 'Progreso reiniciado con éxito.' });
-    } catch (error) {
-        console.error('Error al reiniciar el progreso:', error);
-        res.status(500).json({ message: 'Error al reiniciar el progreso.' });
+async function deleteLesson(req, res) {
+    const { lesson } = req.body || {};
+    if (typeof lesson !== 'string' || !lesson || lesson.length > 128) {
+        return res.status(400).json({ message: 'Lección inválida.' });
     }
-};
 
-module.exports = { completeLesson, resetProgress };
+    const result = await User.updateOne(
+        { _id: req.session.user._id },
+        { $pull: { completedLessons: lesson } }
+    );
+    if (!result.matchedCount) {
+        return res.status(404).json({ message: 'Usuario no encontrado.' });
+    }
+    res.json({ message: 'Lección eliminada.' });
+}
+
+module.exports = { completeLesson, resetProgress, deleteLesson };

@@ -12,6 +12,7 @@ let exercises = [
 let currentExerciseIndex = 0;
 let circles = [];
 let removedCount = 0;
+let solveTimer;
 
 function setup() {
     console.log('p5.js inicializado');
@@ -34,7 +35,9 @@ function draw() {
         }
     }
 
-    // Mostrar el resultado de la resta debajo del lienzo
+}
+
+function updateResult() {
     const resultDiv = document.getElementById('result');
     const exercise = exercises[currentExerciseIndex];
     const currentResult = exercise.minuend - removedCount;
@@ -49,16 +52,11 @@ function draw() {
 // Actualizar la barra de progreso
 function updateProgressBar() {
     const progressBar = document.querySelector('.progress-bar');
-    const percentage = ((currentExerciseIndex + 1) / exercises.length) * 100; // Corregido
+    const percentage = (currentExerciseIndex / exercises.length) * 100;
     progressBar.style.width = `${percentage}%`;
 }
 
 // Reiniciar la barra de progreso
-function resetProgressBar() {
-    const progressBar = document.querySelector('.progress-bar');
-    progressBar.style.width = '0%';
-}
-
 // Validar la respuesta del usuario
 function validateAnswerInput(inputElement) {
     inputElement.addEventListener('input', () => {
@@ -79,6 +77,7 @@ function validateAnswerInput(inputElement) {
 
 // Cargar el ejercicio actual
 function loadExercise(index) {
+    clearInterval(solveTimer);
     const exercise = exercises[index];
     console.log(`Cargando ejercicio: ${exercise.minuend} - ${exercise.subtrahend}`);
     circles = [];
@@ -116,17 +115,18 @@ function loadExercise(index) {
     // Actualizar la barra de progreso
     updateProgressBar();
 
-    // Asociar el evento al botón "Siguiente ejercicio"
-    nextButton.addEventListener('click', nextExercise);
+    updateResult();
 }
 
 // Detectar clics en los círculos
 function mousePressed() {
+    if (currentExerciseIndex >= exercises.length) return;
     for (let i = 0; i < circles.length; i++) {
         const circle = circles[i];
         if (circle.active && dist(mouseX, mouseY, circle.x, circle.y) < circle.size / 2) {
             circle.active = false; // Desactivar el círculo
             removedCount++; // Incrementar el conteo de círculos eliminados
+            updateResult();
             break;
         }
     }
@@ -155,7 +155,6 @@ function validateAnswer(exercise, userAnswerInput, nextButton) {
 // Reiniciar el ejercicio actual
 function resetExercise() {
     loadExercise(currentExerciseIndex); // Recargar el ejercicio actual
-    updateProgressBar(); // Mantener el progreso actual
 }
 
 // Mostrar pista
@@ -168,17 +167,21 @@ function showHint() {
 
 // Resolver paso a paso
 function autoSolve() {
-    const exercise = exercises[currentExerciseIndex];
-    let removed = 0;
+    const { subtrahend } = exercises[currentExerciseIndex];
+    clearInterval(solveTimer);
+    circles.forEach(circle => { circle.active = true; });
+    removedCount = 0;
+    updateResult();
+    if (!subtrahend) return;
 
-    const interval = setInterval(() => {
-        if (removed < exercise.subtrahend) {
-            circles[removed].active = false; // Desactivar el círculo
+    solveTimer = setInterval(() => {
+        const circle = circles.find(circle => circle.active);
+        if (circle && removedCount < subtrahend) {
+            circle.active = false;
             removedCount++;
-            removed++;
-        } else {
-            clearInterval(interval);
+            updateResult();
         }
+        if (removedCount >= subtrahend) clearInterval(solveTimer);
     }, 500);
 }
 
@@ -196,6 +199,10 @@ function nextExercise() {
         // Actualizar la barra de progreso al 100%
         currentExerciseIndex = exercises.length; // Asegurarse de que el índice refleje el progreso completo
         updateProgressBar();
+        clearInterval(solveTimer);
+        for (const id of ['reset-exercise', 'show-hint', 'auto-solve']) {
+            document.getElementById(id).disabled = true;
+        }
 
         // Habilitar el botón de finalizar lección
         const completeButton = document.getElementById('completeLessonButton');

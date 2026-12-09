@@ -25,7 +25,7 @@
                 <% if (user) { %>
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <div class="user-menu">
@@ -43,9 +43,10 @@
     <main class="login-container">
         <div class="login-form-wrapper">
             <h1 class="login-title">Iniciar Sesión</h1>
+            <% if (error) { %><p role="alert"><%= error %></p><% } %>
             <form action="/login" method="POST" class="login-form">
-                <input type="email" name="email" placeholder="Correo electrónico" class="form-input" required>
-                <input type="password" name="password" placeholder="Contraseña" class="form-input" required>
+                <input type="email" name="email" autocomplete="email" maxlength="254" aria-label="Correo electrónico" placeholder="Correo electrónico" class="form-input" required>
+                <input type="password" name="password" autocomplete="current-password" aria-label="Contraseña" placeholder="Contraseña" class="form-input" required>
                 <button type="submit" class="form-button">Iniciar Sesión</button>
             </form>
         </div>

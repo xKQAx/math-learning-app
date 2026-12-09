@@ -26,7 +26,7 @@
                 <% if (user) { %>
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <div class="user-menu">
@@ -63,18 +63,13 @@
                     <div class="user-stats">
                         <div class="stat-card" data-tooltip="Tus puntos totales">
                             <i class="fas fa-star"></i>
-                            <span class="stat-value"><%= user.points || 0 %></span>
+                            <span class="stat-value"><%= points %></span>
                             <span class="stat-label">Puntos</span>
                         </div>
-                        <div class="stat-card" data-tooltip="Medallas conseguidas">
-                            <i class="fas fa-medal"></i>
-                            <span class="stat-value"><%= user.medals || 0 %></span>
-                            <span class="stat-label">Medallas</span>
-                        </div>
-                        <div class="stat-card" data-tooltip="Tu nivel actual">
-                            <i class="fas fa-trophy"></i>
-                            <span class="stat-value"><%= user.level || 1 %></span>
-                            <span class="stat-label">Nivel</span>
+                        <div class="stat-card" data-tooltip="Lecciones completadas">
+                            <i class="fas fa-book-open"></i>
+                            <span class="stat-value"><%= completedLessons.length %></span>
+                            <span class="stat-label">Lecciones completadas</span>
                         </div>
                     </div>
                 </div>
@@ -87,23 +82,6 @@
                         <span class="symbol">×</span>
                         <span class="symbol">=</span>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Continúa donde lo dejaste -->
-            <div class="last-session">
-                <h2><i class="fas fa-history"></i> Continúa donde lo dejaste</h2>
-                <div class="last-activity-card">
-                    <div class="activity-icon">
-                        <i class="fas fa-shapes"></i>
-                    </div>
-                    <div class="activity-info">
-                        <h3>Number Friends</h3>
-                        <p>Última vez: Hoy</p>
-                    </div>
-                    <a href="/numberFriends" class="continue-button">
-                        Continuar <i class="fas fa-play"></i>
-                    </a>
                 </div>
             </div>
             
@@ -143,45 +121,18 @@
             <div class="learning-path">
                 <h2>Tu ruta de aprendizaje</h2>
                 <div class="path-map">
-                    <div class="path-node completed">
-                        <div class="node-icon">
-                            <i class="fas fa-check"></i>
+                    <% for (const [id, lesson] of lessons) { %>
+                        <% const completed = completedLessons.includes(id); %>
+                        <div class="path-node <%= completed ? 'completed' : 'current' %>">
+                            <div class="node-icon">
+                                <i class="fas <%= completed ? 'fa-check' : 'fa-play' %>"></i>
+                            </div>
+                            <div class="node-content">
+                                <h3><a href="/<%= id %>"><%= lesson.title %></a></h3>
+                                <p><%= completed ? 'Completada' : 'Por completar' %></p>
+                            </div>
                         </div>
-                        <div class="node-content">
-                            <h3>Conteo básico</h3>
-                            <p>Completado el 10/05</p>
-                        </div>
-                    </div>
-                    <div class="path-connector completed"></div>
-                    <div class="path-node completed">
-                        <div class="node-icon">
-                            <i class="fas fa-check"></i>
-                        </div>
-                        <div class="node-content">
-                            <h3>Sumas hasta 10</h3>
-                            <p>Completado el 12/05</p>
-                        </div>
-                    </div>
-                    <div class="path-connector in-progress"></div>
-                    <div class="path-node current">
-                        <div class="node-icon">
-                            <i class="fas fa-play"></i>
-                        </div>
-                        <div class="node-content">
-                            <h3>Restas hasta 5</h3>
-                            <p>En progreso - 0%</p>
-                        </div>
-                    </div>
-                    <div class="path-connector"></div>
-                    <div class="path-node">
-                        <div class="node-icon">
-                            <i class="fas fa-lock"></i>
-                        </div>
-                        <div class="node-content">
-                            <h3>Number Friends</h3>
-                            <p>Bloqueado</p>
-                        </div>
-                    </div>
+                    <% } %>
                 </div>
                 <a href="/progress" class="view-path-button">
                     Ver Progreso <i class="fas fa-arrow-right"></i>
@@ -194,12 +145,6 @@
         <div class="footer-content">
             <div class="footer-logo">
                 <i class="fas fa-calculator logo-icon"></i> MathPlay
-            </div>
-            <div class="footer-links">
-                <a href="/about">Sobre nosotros</a>
-                <a href="/contact">Contacto</a>
-                <a href="/privacy">Privacidad</a>
-                <a href="/terms">Términos</a>
             </div>
             <div class="footer-social">
                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>

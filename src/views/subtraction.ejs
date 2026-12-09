@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicios de Restas</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+    <script src="/vendor/p5.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
-    <script src="/js/p5.min.js"></script>
 </head>
 <body>
     <header>
@@ -28,7 +27,7 @@
                     <!-- Nombre del usuario logueado -->
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <!-- Menú desplegable para usuarios no logueados -->
@@ -81,57 +80,20 @@
                 <button id="show-hint" class="exercise-btn">Mostrar pista</button>
                 <button id="auto-solve" class="exercise-btn">Resolver paso a paso</button>
                 <button id="next-exercise" class="exercise-btn" disabled>Siguiente ejercicio</button>
-                <button id="completeLessonButton" class="exercise-btn complete-lesson-btn" disabled onclick="completeLesson()">Finalizar Lección</button>
+                <button id="completeLessonButton" class="exercise-btn complete-lesson-btn" disabled data-complete-lesson="subtraction">Finalizar Lección</button>
             </div>
                 <div id="p5-container"></div>
             </div>
         </div>
-        <div id="result"></div>    
+        <div id="result"></div>
+        <p role="status" data-progress-status></p>
     </main>
 
     <footer>
         <p>&copy; 2023 Aprendizaje Matemático. Todos los derechos reservados.</p>
     </footer>
 
-    <script src="/js/main.js"></script>
     <script src="/js/subtraction-p5.js"></script>
-    <script>
-        // Habilitar el botón de finalizar lección al terminar todos los ejercicios
-        function enableCompleteLessonButton() {
-            const completeButton = document.getElementById('completeLessonButton');
-            completeButton.disabled = false;
-        }
-
-        // Función para completar la lección
-        function completeLesson() {
-            const lessonId = 'subtraction'; // Identificador único de la lección
-
-            // Enviar solicitud al servidor para marcar la lección como completada
-            fetch('/progress/complete', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ lessonId })
-            })
-            .then(response => {
-                if (response.ok) {
-                    // Redirigir a la página de progreso
-                    window.location.href = '/progress';
-                } else {
-                    console.error('Error al completar la lección');
-                }
-            })
-            .catch(error => console.error('Error:', error));
-        }
-
-        // Detectar cuando se completa el último ejercicio
-        document.getElementById('nextExerciseButton').addEventListener('click', () => {
-            const isLastExercise = true; // Cambia esta lógica según tu implementación
-            if (isLastExercise) {
-                showCompleteLessonButton();
-            }
-        });
-    </script>
+    <script src="/js/completeLesson.js"></script>
 </body>
 </html>

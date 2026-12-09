@@ -1,103 +1,66 @@
 const bcrypt = require('bcrypt');
 const User = require('../models/userModel');
 
-// Renderizar la página de registro
-const renderRegister = (req, res) => {
-    res.render('register');
-};
+function renderRegister(req, res) {
+    if (req.session.user) return res.redirect('/loggedHome');
+    res.render('register', { error: null });
+}
 
-// Registrar un nuevo usuario
-const register = async (req, res) => {
-    const { username, email, password } = req.body;
+async function register(req, res) {
+    if (req.session.user) return res.redirect('/loggedHome');
 
+    const { username, email, password } = req.body || {};
+    if (typeof username !== 'string' || !username.trim() || username.length > 80 ||
+        typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+        typeof password !== 'string' || !password.trim() || Buffer.byteLength(password) > 72) {
+        return res.status(400).render('register', { error: 'Revisa el nombre, el correo y la contraseña.' });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
     try {
-        // Verificar si el usuario ya existe
-        const existingUser = await User.findOne({ email });
-        if (existingUser) {
-            return res.status(400).send('El correo ya está registrado.');
-        }
+        await User.create({ username: username.trim(), email: email.trim(), password: hashedPassword });
+    } catch (error) {
+        if (error.code !== 11000) throw error;
+        return res.status(409).render('register', { error: 'El correo o el nombre de usuario ya está registrado.' });
+    }
+    res.redirect('/login');
+}
 
-        // Encriptar la contraseña
-        const hashedPassword = await bcrypt.hash(password, 10);
+function renderLogin(req, res) {
+    if (req.session.user) return res.redirect('/loggedHome');
+    res.render('login', { error: null });
+}
 
-        // Crear el usuario
-        const newUser = new User({
-            username,
-            email,
-            password: hashedPassword
+async function login(req, res, next) {
+    if (req.session.user) return res.redirect('/loggedHome');
+
+    const { email, password } = req.body || {};
+    const error = 'Correo o contraseña incorrectos.';
+    if (typeof email !== 'string' || !email.trim() || email.length > 254 ||
+        typeof password !== 'string' || !password) {
+        return res.status(400).render('login', { error });
+    }
+
+    const user = await User.findOne({ email: email.trim() }).select('+password');
+    if (!user || !await bcrypt.compare(password, user.password)) {
+        return res.status(401).render('login', { error });
+    }
+
+    req.session.regenerate(error => {
+        if (error) return next(error);
+        req.session.user = { _id: user.id, username: user.username };
+        req.session.save(error => {
+            if (error) return next(error);
+            res.redirect('/loggedHome');
         });
-
-        await newUser.save();
-        res.redirect('/login');
-    } catch (error) {
-        console.error('Error al registrar el usuario:', error);
-        res.status(500).send('Error al registrar el usuario.');
-    }
-};
-
-// Renderizar la página de inicio de sesión
-const renderLogin = (req, res) => {
-    res.render('login', {
-        title: 'Inicio de Sesión',
-        user: req.session?.user || null // Pasar el usuario si está logueado, o null si no
     });
-};
+}
 
-// Iniciar sesión
-const login = async (req, res) => {
-    const { email, password } = req.body;
-
-    try {
-        // Buscar el usuario por correo
-        const user = await User.findOne({ email });
-        if (!user) {
-            return res.status(400).send('Correo o contraseña incorrectos.');
-        }
-
-        // Verificar la contraseña
-        const isMatch = await bcrypt.compare(password, user.password);
-        if (!isMatch) {
-            return res.status(400).send('Correo o contraseña incorrectos.');
-        }
-
-        // Guardar el usuario en la sesión
-        req.session.user = user; // Aquí se guarda el usuario en la sesión
-        res.redirect('/');
-    } catch (error) {
-        console.error(error);
-        res.status(500).send('Error al iniciar sesión.');
-    }
-};
-
-// Cerrar sesión
-const logout = (req, res) => {
-    req.session.destroy(err => {
-        if (err) {
-            console.error(err);
-            return res.status(500).send('Error al cerrar sesión.');
-        }
-        res.redirect('/login');
+function logout(req, res, next) {
+    req.session.destroy(error => {
+        if (error) return next(error);
+        res.clearCookie('connect.sid').redirect('/login');
     });
-};
+}
 
-const loginUser = (req, res) => {
-    const { email, password } = req.body;
-
-    // Simulación de autenticación (reemplaza con tu lógica real)
-    if (email === "santiagocacuav@gmail.com" && password === "aliasgamer2.0") {
-        req.session.user = { email }; // Guarda al usuario en la sesión
-        return res.redirect('/loggedHome'); // Redirige a loggedHome.ejs
-    }
-
-    // Si las credenciales son incorrectas
-    res.status(401).render('login', { error: 'Credenciales inválidas' });
-};
-
-module.exports = {
-    renderRegister,
-    register,
-    renderLogin,
-    login,
-    logout,
-    loginUser
-};
+module.exports = { renderRegister, register, renderLogin, login, logout };

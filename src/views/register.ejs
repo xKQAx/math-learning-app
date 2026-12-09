@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - MathPlay</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="/css/register.css">
+    <link rel="stylesheet" href="/css/login.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
                 <% if (typeof user !== 'undefined' && user) { %>
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <div class="user-menu">
@@ -40,13 +40,14 @@
         </nav>
     </header>
 
-    <main class="register-container">
-        <div class="register-form-wrapper">
-            <h1 class="register-title">Registro</h1>
-            <form action="/register" method="POST" class="register-form">
-                <input type="text" name="username" placeholder="Nombre de usuario" class="form-input" required>
-                <input type="email" name="email" placeholder="Correo electrónico" class="form-input" required>
-                <input type="password" name="password" placeholder="Contraseña" class="form-input" required>
+    <main class="login-container">
+        <div class="login-form-wrapper">
+            <h1 class="login-title">Registro</h1>
+            <% if (error) { %><p role="alert"><%= error %></p><% } %>
+            <form action="/register" method="POST" class="login-form">
+                <input type="text" name="username" autocomplete="username" maxlength="80" aria-label="Nombre de usuario" placeholder="Nombre de usuario" class="form-input" required>
+                <input type="email" name="email" autocomplete="email" maxlength="254" aria-label="Correo electrónico" placeholder="Correo electrónico" class="form-input" required>
+                <input type="password" name="password" autocomplete="new-password" aria-label="Contraseña" placeholder="Contraseña" class="form-input" required>
                 <button type="submit" class="form-button">Registrarse</button>
             </form>
         </div>

@@ -55,14 +55,6 @@
     max-width: 450px;
     position: relative;
     z-index: 2;
-    transform: perspective(1000px) rotateX(-10deg);
-    opacity: 0.9;
-    transition: all 0.3s ease;
-}
-
-.login-form-wrapper:hover {
-    transform: perspective(1000px) rotateX(0);
-    opacity: 1;
 }
 
 /* Title styling */
@@ -125,7 +117,7 @@
     text-transform: uppercase;
     letter-spacing: 1px;
     color: var(--text-color-light);
-    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    background: linear-gradient(135deg, #5135dc, #1749b8);
     border: none;
     border-radius: 10px;
     cursor: pointer;
@@ -150,7 +142,6 @@
 }
 
 .form-button:hover {
-    transform: translateY(-3px);
     box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -170,21 +161,3 @@
         padding: 12px;
     }
 }
-
-/* Additional effects */
-@keyframes float {
-    0% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
-    100% {
-        transform: translateY(0px);
-    }
-}
-
-.login-form-wrapper {
-    animation: float 4s ease-in-out infinite;
-}
-

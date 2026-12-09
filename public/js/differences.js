@@ -313,23 +313,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 <p>Has completado todos los problemas.</p>
                 <div class="end-actions">
                     <button id="playAgainBtn" class="control-btn">Jugar de Nuevo</button>
-                    <button id="finishLessonButton" class="control-btn">Finalizar Lección</button>
+                    <button id="finishLessonButton" data-complete-lesson="differences" class="control-btn">Finalizar Lección</button>
                 </div>
             </div>
         `;
     
         document.getElementById('playAgainBtn').addEventListener('click', function() {
             location.reload();
-        });
-    
-        document.getElementById('finishLessonButton').addEventListener('click', function() {
-            fetch('/progress/complete', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ lessonId: 'differences' })
-            }).then(res => {
-                if (res.ok) window.location.href = '/progress';
-            });
         });
     }
     

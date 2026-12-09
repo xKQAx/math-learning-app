@@ -12,12 +12,10 @@ The Math Learning App is an interactive web application designed to help first-g
 - **Differences Between Numbers**: Exercises that help children understand the concept of differences.
 
 ## Technologies Used
-- **Frontend**: HTML, CSS, JavaScript, and React.js for a dynamic user interface.
+- **Frontend**: HTML, CSS, browser JavaScript, and EJS templates.
 - **Backend**: Node.js with Express for server-side logic and API management.
-- **Database**: Firebase or MongoDB for storing user data and progress.
-- **Libraries**: 
-  - p5.js or Phaser.js for creating interactive graphics.
-  - Math.js for handling mathematical operations.
+- **Database**: MongoDB for users, sessions, and progress.
+- **Libraries**: p5.js and GSAP for interactive exercises and animations.
 
 ## Project Structure
 ```
@@ -26,7 +24,7 @@ math-learning-app
 │   ├── css
 │   │   └── styles.css
 │   ├── js
-│   │   └── main.js
+│   │   └── practice.js
 │   ├── images
 │   └── index.html
 ├── src
@@ -41,7 +39,7 @@ math-learning-app
 │   │   ├── userModel.js
 │   │   └── progressModel.js
 │   ├── views
-│   │   ├── home.ejs
+│   │   ├── loggedHome.ejs
 │   │   ├── progress.ejs
 │   │   ├── practice.ejs
 │   │   ├── numberFriends.ejs
@@ -55,21 +53,25 @@ math-learning-app
 ## Setup Instructions
 1. Clone the repository:
    ```
-   git clone <repository-url>
+   git clone https://github.com/xKQAx/math-learning-app.git
    ```
 2. Navigate to the project directory:
    ```
    cd math-learning-app
    ```
-3. Install dependencies:
+3. With Node.js 22 or 24+, install dependencies:
    ```
-   npm install
+   npm ci
    ```
-4. Start the server:
-   ```
+4. Start or connect to an existing MongoDB server, then set `MONGODB_URI` and `SESSION_SECRET`. For local MongoDB in PowerShell:
+   ```powershell
+   $env:MONGODB_URI = 'mongodb://127.0.0.1:27017/math-learning'
+   $env:SESSION_SECRET = node -p "require('node:crypto').randomBytes(32).toString('hex')"
    npm start
    ```
 5. Open your browser and go to `http://localhost:3000` to access the application.
+
+`PORT` defaults to `3000`. For an HTTPS deployment behind a reverse proxy, set `TRUST_PROXY` to the trusted proxy IP address or subnet so Express can set the secure session cookie. Keep `SESSION_SECRET` stable across restarts in production.
 
 ## Contribution
 Contributions are welcome! Please feel free to submit a pull request or open an issue for any suggestions or improvements.

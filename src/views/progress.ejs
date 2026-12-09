@@ -25,7 +25,7 @@
                 <% if (user) { %>
                     <div class="user-info">
                         <span class="user-name"><%= user.username %></span>
-                        <button class="logout-button" onclick="window.location.href='/logout'">Cerrar sesión</button>
+                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
                     </div>
                 <% } else { %>
                     <div class="user-menu">
@@ -52,21 +52,10 @@
                 <div class="progress-card">
                     <i class="fas fa-book-open"></i>
                     <div>
-                        <span class="progress-value"><%= user && user.completedLessons ? user.completedLessons.length : 0 %></span>
+                        <span class="progress-value"><%= completedLessons.length %></span>
                         <span class="progress-label">Lecciones completadas</span>
                     </div>
                 </div>
-                <%
-                // Lógica para sumar puntos según las lecciones aprendidas
-                let points = 0;
-                if (user && user.completedLessons) {
-                    user.completedLessons.forEach(lesson => {
-                        if (lesson === 'subtraction') points += 2;
-                        if (lesson === 'differences') points += 3;
-                        if (lesson === 'numberFriends') points += 5;
-                    });
-                }
-                %>
                 <div class="progress-card">
                     <i class="fas fa-star"></i>
                     <div>
@@ -80,10 +69,10 @@
         <section class="lessons" style="max-width: 900px; margin: 2rem auto;">
             <h2><i class="fas fa-graduation-cap"></i> Lecciones Aprendidas</h2>
             <ul class="lessons-list">
-                <% if (user && user.completedLessons && user.completedLessons.length > 0) { %>
-                    <% user.completedLessons.forEach((lesson, idx) => { %>
+                <% if (completedLessons.length > 0) { %>
+                    <% completedLessons.forEach(lesson => { %>
                         <li class="lesson-item">
-                            <span class="lesson-name"><i class="fas fa-check-circle"></i> <%= lesson %></span>
+                            <span class="lesson-name"><i class="fas fa-check-circle"></i> <%= lessons.get(lesson)?.title || lesson %></span>
                         </li>
                     <% }) %>
                 <% } else { %>
@@ -120,7 +109,7 @@
                         alert('Hubo un error al reiniciar el progreso.');
                     }
                 })
-                .catch(error => console.error('Error:', error));
+                .catch(() => alert('Hubo un error al reiniciar el progreso.'));
             }
         }
     </script>

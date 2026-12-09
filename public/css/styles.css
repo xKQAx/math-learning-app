@@ -197,12 +197,6 @@ header {
     text-decoration: none;
     color: var(--text-color);
     font-weight: bold;
-    transition: color 0.3s;
-    cursor: pointer;
-}
-
-.user-info:hover {
-    color: var(--primary-color);
 }
 
 /* Estilo para el ícono del usuario */
@@ -401,13 +395,18 @@ main {
 
 #p5-container {
     margin: 20px auto; /* Espacio en la parte superior y centrado horizontal */
-    width: 400px; /* Ancho del contenedor */
+    width: min(400px, 100%);
     height: 200px; /* Alto del contenedor */
     border: 1px solid #ddd; /* Borde para delimitar el área */
     background-color: #fff; /* Fondo blanco */
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+#p5-container canvas {
+    max-width: 100%;
+    height: auto !important;
 }
 
 /* Animación de celebración */
@@ -656,13 +655,11 @@ body, p, span, li, input, button {
     color: var(--text-color);
 }
 
-/* Estilo para el contenedor del usuario logueado */
-.user-info {
-    position: relative;
-    display: inline-block;
-    font-weight: bold;
-    color: var(--text-color);
-    cursor: pointer;
+.user-info .user-name {
+    max-width: 11rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Estilo para el nombre del usuario */
@@ -679,11 +676,6 @@ body, p, span, li, input, button {
 
 /* Botón de cerrar sesión */
 .logout-button {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    margin-top: 5px;
     padding: 5px 10px;
     background-color: var(--primary-color);
     color: var(--secondary-color);
@@ -691,21 +683,15 @@ body, p, span, li, input, button {
     border-radius: var(--border-radius);
     font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color 0.3s, opacity 0.3s;
-    z-index: 1000;
-    opacity: 0; /* Oculto por defecto */
+    white-space: nowrap;
 }
 
-/* Mostrar el botón al pasar el cursor sobre el nombre */
-.user-info:hover .logout-button {
-    display: block;
-    opacity: 1; /* Mostrar el botón */
-}
-
-/* Mantener el botón visible un poco más */
-.user-info .logout-button:hover {
-    display: block;
-    opacity: 1; /* Mantener visible mientras el cursor esté sobre el botón */
+@media (max-width: 700px) {
+    .navbar,
+    .navbar-left {
+        flex-wrap: wrap;
+        row-gap: 0.75rem;
+    }
 }
 
 /* Miga de pan */
