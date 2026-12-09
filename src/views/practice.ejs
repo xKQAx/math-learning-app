@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
 </head>
-<body>
+<body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
 
     <main class="practice-page">
@@ -43,6 +43,6 @@
     <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
     <script src="/js/practice.js"></script>
-    <script src="/js/completeLesson.js"></script>
+    <script type="module" src="/js/completeLesson.js"></script>
 </body>
 </html>

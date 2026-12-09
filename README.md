@@ -14,7 +14,7 @@ The Math Learning App is an interactive web application designed to help first-g
 ## Technologies Used
 - **Frontend**: HTML, CSS, browser JavaScript, and EJS templates.
 - **Backend**: Node.js with Express for server-side logic and API management.
-- **Database**: MongoDB for users, sessions, and progress.
+- **Storage**: Local browser storage in guest mode, or MongoDB for accounts, sessions, and synced progress.
 
 ## Project Structure
 ```
@@ -62,15 +62,32 @@ math-learning-app
    ```
    npm ci
    ```
-4. Start or connect to an existing MongoDB server, then set `MONGODB_URI` and `SESSION_SECRET`. For local MongoDB in PowerShell:
+4. Start the app in guest mode without environment variables:
+   ```powershell
+   npm start
+   ```
+5. Open your browser and go to `http://localhost:3000` to access the application.
+
+### Enable accounts and synced progress
+
+Set both `MONGODB_URI` and `SESSION_SECRET` to enable accounts. `MONGODB_URI` comes from a real MongoDB deployment. Generate a random session secret and keep it private and stable across restarts. Example for a MongoDB server already running on your computer:
+
    ```powershell
    $env:MONGODB_URI = 'mongodb://127.0.0.1:27017/math-learning'
    $env:SESSION_SECRET = node -p "require('node:crypto').randomBytes(32).toString('hex')"
    npm start
    ```
-5. Open your browser and go to `http://localhost:3000` to access the application.
 
-`PORT` defaults to `3000`. For an HTTPS deployment behind a reverse proxy, set `TRUST_PROXY` to the trusted proxy IP address or subnet so Express can set the secure session cookie. Keep `SESSION_SECRET` stable across restarts in production.
+`PORT` defaults to `3000`. For other HTTPS deployments behind a reverse proxy, set `TRUST_PROXY` to the trusted proxy IP address or subnet so Express can set the secure session cookie.
+
+### Deploy on Vercel
+
+Import the repository with its root directory set to the repository root. The checked-in `vercel.json` selects Express and includes the EJS templates in the function. Vercel serves assets from `public/`.
+
+Guest mode works without environment variables and saves progress in the current browser. To enable accounts, add both variables in the Vercel project settings and redeploy:
+
+- `MONGODB_URI`: a MongoDB connection string that your Vercel deployment can reach
+- `SESSION_SECRET`: the output of `node -p "require('node:crypto').randomBytes(32).toString('hex')"`
 
 ## Contribution
 Contributions are welcome! Please feel free to submit a pull request or open an issue for any suggestions or improvements.

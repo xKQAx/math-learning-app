@@ -18,7 +18,7 @@
                 <h1>Los números <em>también juegan.</em></h1>
                 <p class="hero-lead">Suma, resta y descubre cómo se combinan los números. Cuatro actividades para practicar a tu ritmo.</p>
                 <div class="hero-actions">
-                    <a class="button button-primary" href="/register">Empezar a jugar <span aria-hidden="true">↗</span></a>
+                    <a class="button button-primary" href="<%= accountsEnabled ? '/register' : '/games' %>">Empezar a jugar <span aria-hidden="true">↗</span></a>
                     <a class="button button-quiet" href="#actividades">Explorar actividades <span aria-hidden="true">↓</span></a>
                 </div>
             </div>
@@ -29,11 +29,11 @@
         <section id="actividades" class="portal-library">
             <div class="section-heading">
                 <h2>¿A qué jugamos hoy?</h2>
-                <p>Elige una actividad. Con tu cuenta puedes guardar las lecciones que completes.</p>
+                <p>Elige una actividad. <%= accountsEnabled ? 'Con tu cuenta puedes guardar las lecciones que completes.' : 'Tu progreso se guarda en este navegador.' %></p>
             </div>
             <%- include('partials/lessonCards') %>
         </section>
     </main>
-    <footer class="site-footer"><span>MathPlay.</span><a href="/login">Ya tengo una cuenta</a></footer>
+    <footer class="site-footer"><span>MathPlay.</span><a href="<%= accountsEnabled ? '/login' : '/progress' %>"><%= accountsEnabled ? 'Ya tengo una cuenta' : 'Ver mi progreso' %></a></footer>
 </body>
 </html>

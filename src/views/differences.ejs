@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/differences.css">
 </head>
-<body>
+<body<% if (!accountsEnabled) { %> data-local-progress<% } %>>
     <%- include('partials/navigation') %>
     <main>
     <nav class="breadcrumb" aria-label="Ruta de navegación">
@@ -109,6 +109,6 @@
     <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
     <script src="/js/differences.js"></script>
-    <script src="/js/completeLesson.js"></script>
+    <script type="module" src="/js/completeLesson.js"></script>
 </body>
 </html>

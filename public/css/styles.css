@@ -118,6 +118,15 @@ img { display: block; max-width: 100%; }
     font-weight: 700;
 }
 
+.local-mode {
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.55rem;
+    background: var(--blue-tint);
+    color: var(--accent-dark);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
 .button {
     display: inline-flex;
     align-items: center;

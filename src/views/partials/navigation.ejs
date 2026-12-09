@@ -11,7 +11,9 @@
             <% } %>
         </ul>
         <div class="navbar-right">
-            <% if (user) { %>
+            <% if (!accountsEnabled) { %>
+                <span class="local-mode">Modo invitado</span>
+            <% } else if (user) { %>
                 <div class="user-info">
                     <span class="user-name"><%= user.username %></span>
                     <form action="/logout" method="post">

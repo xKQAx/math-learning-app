@@ -1,7 +1,7 @@
 <ul class="games-container">
     <% for (const [id, lesson] of lessons) { %>
         <li>
-            <a class="game-card game-link" data-lesson="<%= id %>" href="/<%= id %>">
+            <a class="game-card game-link" data-lesson="<%= id %>"<% if (!accountsEnabled) { %> data-local-lesson="<%= id %>"<% } %> href="/<%= id %>">
                 <span class="game-symbol" aria-hidden="true"><%= lesson.symbol %></span>
                 <h3><%= lesson.title %></h3>
                 <p><%= lesson.description %></p>
@@ -13,3 +13,4 @@
         </li>
     <% } %>
 </ul>
+<% if (!accountsEnabled) { %><script type="module" src="/js/localProgress.js"></script><% } %>

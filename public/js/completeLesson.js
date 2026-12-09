@@ -1,3 +1,5 @@
+import { saveLocalLesson } from './localProgress.js';
+
 document.addEventListener('click', async event => {
     const button = event.target.closest('button[data-complete-lesson]');
     if (!button || button.disabled) return;
@@ -6,6 +8,11 @@ document.addEventListener('click', async event => {
     button.disabled = true;
     status.textContent = 'Guardando progreso…';
     try {
+        if (document.body.hasAttribute('data-local-progress')) {
+            saveLocalLesson(button.dataset.completeLesson);
+            window.location.assign('/progress');
+            return;
+        }
         const response = await fetch('/progress/complete', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
