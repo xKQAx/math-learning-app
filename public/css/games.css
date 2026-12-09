@@ -1,23 +1,24 @@
 .games-page {
-    width: min(100% - 2rem, 68rem);
+    width: min(100% - 2.5rem, 74rem);
     margin: 0 auto;
     padding: clamp(1.5rem, 5vw, 3.5rem) 0;
 }
 
-.games-page h1 {
-    font-size: clamp(2rem, 5vw, 3.15rem);
-    line-height: 1.15;
+.section-heading :is(h1, h2) {
+    font-size: clamp(1.65rem, 5vw, 3.1rem);
+    letter-spacing: -0.055em;
     margin: 0 0 0.5rem;
 }
 
-.games-page > p {
+.section-heading p {
+    color: var(--muted);
     margin: 0;
 }
 
 .games-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem;
     padding: 0;
     list-style: none;
     margin: 1.75rem 0 0;
@@ -29,24 +30,28 @@
 }
 
 .game-card {
+    --card-tint: var(--blue-tint);
     display: flex;
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
     padding: 1.35rem;
-    border: 1px solid #e0d9f6;
-    border-radius: 1.2rem;
-    background: #fff;
-    box-shadow: 0 8px 22px #34205c0c;
-    color: #34205c;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
     text-decoration: none;
     transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
+.game-card[data-lesson="numberFriends"] { --card-tint: var(--mint); }
+.game-card[data-lesson="subtraction"] { --card-tint: var(--peach); }
+.game-card[data-lesson="differences"] { --card-tint: var(--lilac); }
+
 .game-card:is(:hover, :focus-visible) {
     transform: translateY(-3px);
-    border-color: #876de5;
-    box-shadow: 0 12px 24px #34205c20;
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
 }
 
 .game-symbol {
@@ -55,13 +60,13 @@
     width: 3rem;
     height: 3rem;
     border-radius: 0.85rem;
-    background: #efeaff;
-    color: #5233aa;
+    background: var(--card-tint);
+    color: var(--ink);
     font-size: 1.8rem;
     font-weight: 700;
 }
 
-.game-card h2 {
+.game-card h3 {
     margin: 0.8rem 0 0.3rem;
     font-size: 1.2rem;
     line-height: 1.25;
@@ -69,10 +74,20 @@
 
 .game-card p {
     margin: 0 0 1rem;
+    color: var(--muted);
 }
 
 .game-action {
     margin-top: auto;
-    color: #5533ad;
+    color: var(--accent-dark);
     font-weight: 700;
+}
+
+@media (max-width: 880px) {
+    .games-container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .games-page { width: min(100% - 1.5rem, 74rem); }
+    .games-container { grid-template-columns: minmax(0, 1fr); }
 }

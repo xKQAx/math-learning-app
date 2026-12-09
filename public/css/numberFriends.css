@@ -1,21 +1,27 @@
 /* Estilos específicos para Number Friends */
 
+.friends-page {
+    width: min(100% - 1.5rem, 50rem);
+    margin-inline: auto;
+    padding-block: clamp(1.25rem, 4vw, 2.8rem) 2rem;
+}
+
 /* Contenedor principal del juego */
 .game-container {
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #f9f7ff;
-    border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(149, 157, 165, 0.2);
+    background-color: var(--mint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
 }
 
 .game-title {
-    color: #6a4c93;
+    color: var(--ink);
     text-align: center;
     font-size: 2.5rem;
     margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .game-description {
@@ -27,13 +33,17 @@
 
 /* Secciones del juego */
 .game-section {
-    background-color: white;
+    background-color: var(--surface);
     border-radius: 15px;
     padding: 25px;
     margin-bottom: 30px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
 }
+
+#game-play:not([hidden]), #game-end:not([hidden]) {
+    animation: game-in 240ms ease-out both;
+}
+@keyframes game-in { from { opacity: 0; transform: translateY(5px); } }
 
 /* Estilos para los personajes de números */
 .character-container {
@@ -55,15 +65,10 @@
     align-items: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.number-character:hover {
-    transform: translateY(-5px);
 }
 
 .number-character.result {
-    background-color: #06d6a0;
+    background-color: #a5d8c3;
 }
 
 .character-face {
@@ -187,18 +192,22 @@
 .level-info {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.2rem;
     margin-bottom: 20px;
 }
+
+.friend-round { flex-basis: 100%; color: var(--muted); font-size: 0.9rem; text-align: left; }
 
 .level-label {
     font-weight: bold;
     margin-right: 5px;
-    color: #6a4c93;
+    color: var(--accent-dark);
 }
 
 #current-level {
     font-weight: bold;
-    color: #6a4c93;
+    color: var(--accent-dark);
     margin-right: 15px;
 }
 
@@ -212,7 +221,7 @@
 
 .progress-bar {
     height: 100%;
-    background-color: #6a4c93;
+    background-color: var(--accent);
     border-radius: 10px;
     width: 0%;
     transition: width 0.5s ease;
@@ -272,13 +281,13 @@
 }
 
 .btn-primary {
-    background-color: #6a4c93;
+    background-color: var(--accent);
     color: white;
     box-shadow: 0 4px 8px rgba(106, 76, 147, 0.3);
 }
 
 .btn-primary:hover {
-    background-color: #5a3d83;
+    background-color: var(--accent-dark);
     transform: translateY(-2px);
     box-shadow: 0 6px 12px rgba(106, 76, 147, 0.4);
 }
@@ -411,11 +420,10 @@
     font-size: 2rem;
     margin-right: 0.3rem;
     vertical-align: middle;
-    animation: bounce 1.2s infinite;
 }
 
 .intro-lead {
-    color: #4b0082;
+    color: var(--muted);
     font-size: 1.15rem;
     margin-bottom: 1.2rem;
     font-weight: 500;

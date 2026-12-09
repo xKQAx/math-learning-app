@@ -22,11 +22,13 @@ const next = document.getElementById('next-problem');
 const levelNumber = document.getElementById('current-level');
 const progress = document.getElementById('friend-progress');
 const progressBar = document.getElementById('level-progress');
+const roundNumber = document.getElementById('friend-round');
 const stars = document.querySelectorAll('#stars-container span');
 let completed = 0;
 let score = 0;
 let correctAnswer;
 let firstAttempt;
+let remainingProblems = [];
 
 function randomInt(min, max) {
     return min + Math.floor(Math.random() * (max - min + 1));
@@ -48,8 +50,16 @@ function showProgress(solvedInLevel) {
 function showProblem() {
     const level = Math.floor(completed / problemsPerLevel);
     const { minSum, maxSum, minFirst, maxFirst } = levels[level];
-    const sum = randomInt(minSum, maxSum);
-    const addend = randomInt(minFirst, Math.min(maxFirst, sum - 1));
+    if (completed % problemsPerLevel === 0) {
+        remainingProblems = [];
+        for (let sum = minSum; sum <= maxSum; sum++) {
+            for (let addend = minFirst; addend <= Math.min(maxFirst, sum - 1); addend++) {
+                remainingProblems.push([sum, addend]);
+            }
+        }
+        shuffle(remainingProblems);
+    }
+    const [sum, addend] = remainingProblems.pop();
     correctAnswer = sum - addend;
     firstAttempt = true;
     first.textContent = firstText.textContent = addend;
@@ -60,6 +70,7 @@ function showProblem() {
     play.classList.remove('solved');
     next.hidden = true;
     levelNumber.textContent = level + 1;
+    roundNumber.textContent = `Suma ${completed + 1} de ${totalProblems}`;
     showProgress(completed % problemsPerLevel);
 
     const minOption = Math.max(1, correctAnswer - 3);

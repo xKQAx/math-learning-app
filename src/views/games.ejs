@@ -6,31 +6,21 @@
     <title>Juegos Matemáticos</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/games.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
     
 </head>
 <body>
     <%- include('partials/navigation') %>
 
     <main class="games-page">
-        <h1>Juegos matemáticos</h1>
-        <p>Elige qué quieres practicar hoy.</p>
-        <ul class="games-container">
-            <% for (const [id, lesson] of lessons) { %>
-                <li>
-                    <a class="game-card" href="/<%= id %>">
-                        <span class="game-symbol" aria-hidden="true"><%= lesson.symbol %></span>
-                        <h2><%= lesson.title %></h2>
-                        <p><%= lesson.description %></p>
-                        <span class="game-action"><%= completedLessons.includes(id) ? 'Volver a jugar' : 'Jugar' %> <span aria-hidden="true">→</span></span>
-                    </a>
-                </li>
-            <% } %>
-        </ul>
+        <div class="section-heading">
+            <h1>Juegos matemáticos</h1>
+            <p>Elige qué quieres practicar hoy.</p>
+        </div>
+        <section aria-label="Actividades disponibles">
+            <%- include('partials/lessonCards') %>
+        </section>
     </main>
 
-    <footer>
-        <p>&copy; 2023 Aprendizaje de Matemáticas. Todos los derechos reservados.</p>
-    </footer>
+    <footer class="site-footer"><span>MathPlay.</span><a href="/progress">Ver mi progreso</a></footer>
 </body>
 </html>

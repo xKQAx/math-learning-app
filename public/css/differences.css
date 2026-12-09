@@ -2,17 +2,18 @@ main {
     width: min(100% - 2rem, 52rem);
     box-sizing: border-box;
     margin-inline: auto;
-    padding-bottom: 2rem;
+    padding-block: clamp(1.25rem, 4vw, 2.8rem) 2rem;
 }
 
 .intro-section.difference-intro {
-    padding: 1.1rem 0.85rem;
+    padding: 1.1rem 1.2rem;
     margin-bottom: 1rem;
+    background: var(--lilac);
 }
 
 .difference-intro h1 {
     margin: 0 0 0.35rem;
-    color: #4d2a9a;
+    color: var(--ink);
     font-size: clamp(1.45rem, 6vw, 2.15rem);
 }
 
@@ -32,12 +33,15 @@ main {
 }
 
 .game-board, .game-completed {
-    background: white;
-    border: 1px solid #e0d9f6;
-    border-radius: 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     padding: clamp(0.65rem, 3vw, 1.6rem);
-    box-shadow: 0 10px 22px #34205c10;
+    box-shadow: var(--shadow);
 }
+
+.game-completed { animation: finish-in 240ms ease-out both; }
+@keyframes finish-in { from { opacity: 0; transform: translateY(6px); } }
 
 .number-display {
     display: flex;
@@ -55,7 +59,7 @@ main {
     width: clamp(2.25rem, 14vw, 4.2rem);
     aspect-ratio: 1;
     border-radius: 0.65rem;
-    background: #efeaff;
+    background: var(--blue-tint);
 }
 
 .number-display .answer {
@@ -93,7 +97,7 @@ main {
     width: clamp(0.55rem, 2vw, 1.3rem);
     aspect-ratio: 1;
     border-radius: 0.2rem;
-    background: #7754c6;
+    background: var(--accent);
 }
 
 .block.removed {
@@ -104,7 +108,7 @@ main {
 }
 
 #secondNumberBlocks .block {
-    background: #b95b67;
+    background: #b95012;
 }
 
 #resultBlocks .block {
@@ -129,8 +133,8 @@ main {
     padding: 0.45rem 0.7rem;
     border: 0;
     border-radius: 0.65rem;
-    background: #efe9ff;
-    color: #4d2a9a;
+    background: var(--blue-tint);
+    color: var(--accent-dark);
     font-weight: 700;
     cursor: pointer;
     transition: background-color 160ms ease, transform 160ms ease;
@@ -141,16 +145,16 @@ main {
 }
 
 :is(.num-btn, .clear-btn, .level-btn):enabled:hover {
-    background: #e3d5ff;
+    background: #d5e0ff;
 }
 
 :is(.check-btn, .level-btn.active, .control-btn) {
-    background: #6040bd;
+    background: var(--accent);
     color: white;
 }
 
 :is(.check-btn, .control-btn):enabled:hover {
-    background: #472c94;
+    background: var(--accent-dark);
 }
 
 :is(.num-btn, .check-btn, .clear-btn):disabled {
@@ -198,10 +202,13 @@ main {
 .progress-fill {
     width: 0;
     height: 100%;
-    background: #6844c5;
+    background: var(--accent);
     transition: width 220ms ease;
 }
 
 .progress-text, .game-completed {
     text-align: center;
 }
+
+.progress-text { margin-top: 0.3rem; color: var(--muted); }
+.controls { margin-bottom: 1rem; }

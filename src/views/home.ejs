@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cuatro juegos de sumas y restas para 1.º de primaria. Practica a tu ritmo y guarda tu progreso.">
+    <title>MathPlay · Matemáticas jugando</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/games.css">
+    <link rel="stylesheet" href="/css/portal.css">
+</head>
+<body>
+    <%- include('partials/navigation') %>
+    <main class="portal">
+        <section class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Matemáticas para 1.º de primaria</p>
+                <h1>Los números <em>también juegan.</em></h1>
+                <p class="hero-lead">Suma, resta y descubre cómo se combinan los números. Cuatro actividades para practicar a tu ritmo.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="/register">Empezar a jugar <span aria-hidden="true">↗</span></a>
+                    <a class="button button-quiet" href="#actividades">Explorar actividades <span aria-hidden="true">↓</span></a>
+                </div>
+            </div>
+            <figure class="hero-art">
+                <img src="/assets/mathplay-toys.webp" width="1000" height="1000" fetchpriority="high" alt="Números de madera y fichas de colores que ilustran la suma de dos y tres.">
+            </figure>
+        </section>
+        <section id="actividades" class="portal-library">
+            <div class="section-heading">
+                <h2>¿A qué jugamos hoy?</h2>
+                <p>Elige una actividad. Con tu cuenta puedes guardar las lecciones que completes.</p>
+            </div>
+            <%- include('partials/lessonCards') %>
+        </section>
+    </main>
+    <footer class="site-footer"><span>MathPlay.</span><a href="/login">Ya tengo una cuenta</a></footer>
+</body>
+</html>

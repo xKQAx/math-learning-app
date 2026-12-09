@@ -6,17 +6,16 @@
     <title>Number Friends</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/numberFriends.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
 
     <%- include('partials/navigation') %>
 
-    <main>
-    <nav class="breadcrumb">
-        <a href="/loggedHome"><i class="fas fa-home"></i> Inicio</a>
+    <main class="friends-page">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/loggedHome">Inicio</a>
         <span class="breadcrumb-separator">/</span>
-        <a href="/games"><i class="fas fa-dice"></i> Juegos</a>
+        <a href="/games">Juegos</a>
         <span class="breadcrumb-separator">/</span>
         <span>Amigos Números</span>
     </nav>
@@ -75,6 +74,7 @@
                     <div id="friend-progress" class="progress-container" role="progressbar" aria-label="Sumas resueltas en este nivel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
                         <div id="level-progress" class="progress-bar"></div>
                     </div>
+                    <span id="friend-round" class="friend-round"></span>
                 </div>
                 
                 <div id="problem-container" class="problem-container">
@@ -137,9 +137,7 @@
         </div>
     </main>
 
-    <footer>
-        <p>&copy; 2023 Aprendizaje Matemático. Todos los derechos reservados.</p>
-    </footer>
+    <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
     <script src="/js/numberFriends.js"></script>
     <script src="/js/completeLesson.js"></script>

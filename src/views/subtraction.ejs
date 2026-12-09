@@ -6,31 +6,15 @@
     <title>Ejercicios de Restas</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
     <%- include('partials/navigation') %>
 
     <main class="practice-page">
-    <nav class="breadcrumb">
-        <a href="/loggedHome"><i class="fas fa-home"></i> Inicio</a>
-        <span class="breadcrumb-separator">/</span>
-        <a href="/games"><i class="fas fa-dice"></i> Juegos</a>
-        <span class="breadcrumb-separator">/</span>
-        <span>Restas con el 5</span>
-    </nav>
-
-        <!-- Título y subtítulo -->
-        <section class="exercise-header intro-section">
-            <h1>
-                <span class="intro-emoji">➖</span>
-                ¡Restas con el número 5!
-            </h1>
-            <p class="intro-lead">
-                Escribe el resultado de cada resta en pantalla. Si necesitas ayuda, utiliza las <span class="highlight">pistas</span> que aparecen en los círculos de abajo.<br>
-                Cuando termines todos los ejercicios, haz clic en <b>Finalizar Lección</b> para guardar tu progreso.
-            </p>
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/games">Juegos</a><span aria-hidden="true">/</span><span>Restas con el 5</span></nav>
+        <section class="practice-intro">
+            <h1>Restas con el 5</h1>
+            <p>Quita círculos para comprobar cuánto queda y escribe el resultado.</p>
         </section>
 
         <section class="practice-card" aria-label="Ejercicios de resta">
@@ -62,9 +46,7 @@
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2023 Aprendizaje Matemático. Todos los derechos reservados.</p>
-    </footer>
+    <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
     <script src="/js/subtraction.js"></script>
     <script src="/js/completeLesson.js"></script>

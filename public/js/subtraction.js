@@ -50,6 +50,7 @@ group.addEventListener('click', event => {
     clearInterval(timer);
     circle.disabled = true;
     showResult();
+    if (hint.textContent) showHint();
     (availableCircles()[0] || answer).focus();
 });
 
@@ -80,13 +81,16 @@ form.addEventListener('submit', event => {
 });
 
 document.getElementById('reset-exercise').addEventListener('click', () => showExercise(true));
-document.getElementById('show-hint').addEventListener('click', () => {
+function showHint() {
+    group.querySelectorAll('.hinted').forEach(circle => circle.classList.remove('hinted'));
     const remaining = subtract - (circleCount - availableCircles().length);
-    hint.textContent = remaining > 0 ? `Faltan ${remaining} por quitar.` :
+    hint.textContent = remaining === 1 ? 'Falta un círculo por quitar.' :
+        remaining > 1 ? `Faltan ${remaining} círculos por quitar.` :
         remaining < 0 ? 'Quitaste más círculos de los necesarios. Reinicia para probar otra vez.' :
             'Ya quitaste los círculos necesarios. Cuenta cuántos quedan.';
     availableCircles().forEach((circle, index) => circle.classList.toggle('hinted', index < remaining));
-});
+}
+document.getElementById('show-hint').addEventListener('click', showHint);
 document.getElementById('auto-solve').addEventListener('click', () => {
     clearInterval(timer);
     hint.textContent = '';

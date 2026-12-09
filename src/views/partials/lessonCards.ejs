@@ -1,0 +1,15 @@
+<ul class="games-container">
+    <% for (const [id, lesson] of lessons) { %>
+        <li>
+            <a class="game-card game-link" data-lesson="<%= id %>" href="/<%= id %>">
+                <span class="game-symbol" aria-hidden="true"><%= lesson.symbol %></span>
+                <h3><%= lesson.title %></h3>
+                <p><%= lesson.description %></p>
+                <span class="game-action">
+                    <%= completedLessons.includes(id) ? 'Volver a jugar' : 'Empezar' %>
+                    <span aria-hidden="true">↗</span>
+                </span>
+            </a>
+        </li>
+    <% } %>
+</ul>

@@ -6,15 +6,15 @@
     <title>Práctica de Sumas y Restas</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/practice.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
     <%- include('partials/navigation') %>
 
     <main class="practice-page">
+        <nav class="breadcrumb" aria-label="Ruta de navegación"><a href="/games">Juegos</a><span aria-hidden="true">/</span><span>Práctica</span></nav>
         <section class="practice-intro">
             <h1>Práctica de sumas y restas</h1>
-            <p>Resuelve seis operaciones. Puedes volver a intentar cada respuesta.</p>
+            <p>Resuelve seis operaciones. Usa la pista para ver cada operación con fichas.</p>
         </section>
         <section class="practice-card" aria-label="Ejercicios de práctica">
             <div class="practice-progress">
@@ -29,15 +29,18 @@
                 <button class="practice-button" type="submit">Comprobar</button>
             </form>
             <p id="practice-feedback" role="status"></p>
+            <button id="practice-hint-toggle" class="button button-quiet" type="button" aria-expanded="false" aria-controls="practice-hint">Ver pista</button>
+            <div id="practice-hint" class="practice-hint" hidden>
+                <p id="practice-hint-text"></p>
+                <div id="practice-hint-counters" class="hint-counters" aria-hidden="true"></div>
+            </div>
             <button id="practice-next" class="practice-button" type="button" hidden>Siguiente ejercicio</button>
             <button id="practice-finish" class="practice-button" type="button" data-complete-lesson="practice" hidden disabled>Finalizar lección</button>
             <p role="status" data-progress-status></p>
         </section>
     </main>
 
-    <footer>
-        <p>&copy; 2023 Aplicación de Aprendizaje Matemático</p>
-    </footer>
+    <footer class="site-footer"><span>MathPlay.</span><a href="/games">Todas las actividades</a></footer>
 
     <script src="/js/practice.js"></script>
     <script src="/js/completeLesson.js"></script>

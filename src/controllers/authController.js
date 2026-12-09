@@ -46,12 +46,13 @@ async function login(req, res, next) {
         return res.status(401).render('login', { error });
     }
 
+    const destination = req.session.lessonAfterLogin || '/loggedHome';
     req.session.regenerate(error => {
         if (error) return next(error);
         req.session.user = { _id: user.id, username: user.username };
         req.session.save(error => {
             if (error) return next(error);
-            res.redirect('/loggedHome');
+            res.redirect(destination);
         });
     });
 }

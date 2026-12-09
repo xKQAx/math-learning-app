@@ -23,14 +23,19 @@ const levelButtons = document.querySelectorAll('.level-btn');
 const progress = document.getElementById('differenceProgress');
 const progressFill = document.getElementById('progressFill');
 const problemNumber = document.getElementById('currentProblem');
-let difficulty = difficulties[0];
+let problems = [];
 let completed = 0;
 let problem;
 let entry = '';
 let answered = false;
 
-function randomInt(min, max) {
-    return min + Math.floor(Math.random() * (max - min + 1));
+function prepareLevel({ maxSubtract, minAnswer, maxAnswer }) {
+    problems = [];
+    for (let subtract = 1; subtract <= maxSubtract; subtract++) {
+        for (let answer = minAnswer; answer <= maxAnswer && subtract + answer < 20; answer++) {
+            problems.push({ first: subtract + answer, subtract, answer });
+        }
+    }
 }
 
 function renderBlocks(container, count, removed = 0) {
@@ -54,10 +59,8 @@ function showProgress() {
 }
 
 function showProblem() {
-    const { maxSubtract, minAnswer, maxAnswer } = difficulty;
-    const subtract = randomInt(1, maxSubtract);
-    const answer = randomInt(minAnswer, Math.min(maxAnswer, 19 - subtract));
-    problem = { first: subtract + answer, subtract, answer };
+    const nextIndex = Math.floor(Math.random() * problems.length);
+    [problem] = problems.splice(nextIndex, 1);
     firstNumber.textContent = problem.first;
     secondNumber.textContent = problem.subtract;
     problemNumber.textContent = completed + 1;
@@ -105,6 +108,8 @@ function checkAnswer() {
 }
 
 function restart() {
+    const activeLevel = document.querySelector('.level-btn[aria-pressed="true"]');
+    prepareLevel(difficulties[Number(activeLevel.dataset.level) - 1]);
     completed = 0;
     finish.hidden = true;
     play.hidden = false;
@@ -159,7 +164,6 @@ document.getElementById('hintBtn').addEventListener('click', () => {
 document.getElementById('playAgainBtn').addEventListener('click', restart);
 levelButtons.forEach(button => {
     button.addEventListener('click', () => {
-        difficulty = difficulties[Number(button.dataset.level) - 1];
         levelButtons.forEach(level => {
             level.classList.toggle('active', level === button);
             level.setAttribute('aria-pressed', level === button);
@@ -168,5 +172,6 @@ levelButtons.forEach(button => {
     });
 });
 
+prepareLevel(difficulties[0]);
 showProgress();
 showProblem();

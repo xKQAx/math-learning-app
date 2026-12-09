@@ -1,7 +1,20 @@
-const exercises = [
-    [2, '+', 3], [5, '−', 2], [4, '+', 2],
-    [7, '−', 3], [3, '+', 5], [9, '−', 4]
-];
+const additions = [];
+const subtractions = [];
+for (let first = 1; first <= 10; first++) {
+    for (let second = 1; second <= first; second++) {
+        if (first + second <= 10) additions.push([first, '+', second]);
+        subtractions.push([first, '−', second]);
+    }
+}
+
+function takeExercise(pool) {
+    const choice = Math.floor(Math.random() * pool.length);
+    return pool.splice(choice, 1)[0];
+}
+
+const exercises = Array.from({ length: 3 }, () => [
+    takeExercise(additions), takeExercise(subtractions)
+]).flat();
 
 const form = document.getElementById('practice-form');
 const answer = document.getElementById('practice-answer');
@@ -12,7 +25,37 @@ const progress = document.getElementById('practice-progress');
 const check = form.querySelector('button');
 const next = document.getElementById('practice-next');
 const finish = document.getElementById('practice-finish');
+const hintToggle = document.getElementById('practice-hint-toggle');
+const hint = document.getElementById('practice-hint');
+const hintText = document.getElementById('practice-hint-text');
+const counters = document.getElementById('practice-hint-counters');
 let index = 0;
+
+function setHint(open) {
+    hint.hidden = !open;
+    hintToggle.setAttribute('aria-expanded', String(open));
+    hintToggle.textContent = open ? 'Ocultar pista' : 'Ver pista';
+}
+
+hintToggle.addEventListener('click', () => {
+    if (!hint.hidden) {
+        setHint(false);
+        return;
+    }
+    const [first, operator, second] = exercises[index];
+    const adding = operator === '+';
+    hintText.textContent = adding ?
+        `Junta las ${first} fichas azules y las ${second} naranjas. ¿Cuántas hay?` :
+        `Empieza con ${first} fichas y quita ${second}. ¿Cuántas quedan?`;
+    const total = adding ? first + second : first;
+    const marked = adding ? first : first - second;
+    counters.replaceChildren(...Array.from({ length: total }, (_, position) => {
+        const chip = document.createElement('span');
+        if (position >= marked) chip.className = adding ? 'chip-added' : 'chip-removed';
+        return chip;
+    }));
+    setHint(true);
+});
 
 function displayExercise(focus = false) {
     const [first, operator, second] = exercises[index];
@@ -22,6 +65,8 @@ function displayExercise(focus = false) {
     check.disabled = false;
     answer.readOnly = false;
     next.hidden = true;
+    hintToggle.hidden = false;
+    setHint(false);
     feedback.textContent = '';
     feedback.removeAttribute('data-result');
     if (focus) answer.focus();
@@ -42,6 +87,8 @@ form.addEventListener('submit', event => {
 
     progress.value = index + 1;
     feedback.dataset.result = 'correct';
+    hintToggle.hidden = true;
+    setHint(false);
     if (index === exercises.length - 1) {
         form.hidden = true;
         feedback.textContent = '¡Completaste todos los ejercicios!';

@@ -42,7 +42,7 @@ async function start() {
         }
         next();
     });
-    for (const directory of ['css', 'js']) {
+    for (const directory of ['assets', 'css', 'js']) {
         app.use('/' + directory, express.static(path.join(__dirname, 'public', directory)));
     }
     app.use(express.urlencoded({ extended: false, limit: '16kb' }));
@@ -70,7 +70,7 @@ async function start() {
         if (req.session.user) {
             return res.redirect('/loggedHome');
         }
-        res.sendFile(path.join(__dirname, 'public', 'index.html'));
+        res.render('home', { lessons, completedLessons: [] });
     });
 
     app.use(authRoutes);

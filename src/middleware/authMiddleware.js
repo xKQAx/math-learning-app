@@ -1,8 +1,13 @@
+const lessons = require('../lessons');
+const lessonPaths = new Map(Array.from(lessons.keys(), id => [id.toLowerCase(), '/' + id]));
+
 const isAuthenticated = (req, res, next) => {
     if (req.session.user) {
-        return next(); // Continúa con la siguiente función de middleware o ruta
+        return next();
     }
-    res.redirect('/login'); // Redirige al usuario a la página de inicio de sesión si no está autenticado
+    const destination = lessonPaths.get(res.locals.currentPath.slice(1));
+    if (destination) req.session.lessonAfterLogin = destination;
+    res.redirect('/login');
 };
 
 module.exports = isAuthenticated;

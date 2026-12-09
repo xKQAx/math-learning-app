@@ -24,8 +24,7 @@ math-learning-app
 │   │   └── styles.css
 │   ├── js
 │   │   └── practice.js
-│   ├── images
-│   └── index.html
+│   └── assets
 ├── src
 │   ├── controllers
 │   │   ├── homeController.js
@@ -38,6 +37,7 @@ math-learning-app
 │   │   ├── userModel.js
 │   │   └── progressModel.js
 │   ├── views
+│   │   ├── home.ejs
 │   │   ├── loggedHome.ejs
 │   │   ├── progress.ejs
 │   │   ├── practice.ejs
