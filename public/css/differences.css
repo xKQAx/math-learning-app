@@ -1,468 +1,207 @@
-/* Estilos para la aplicación de diferencias */
-.game-container {
-    max-width: 900px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: #f8f8ff;
-    border-radius: 20px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+main {
+    width: min(100% - 2rem, 52rem);
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding-bottom: 2rem;
 }
 
-.game-title {
-    text-align: center;
-    color: #4b0082;
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+.intro-section.difference-intro {
+    padding: 1.1rem 0.85rem;
+    margin-bottom: 1rem;
 }
 
-/* Selector de nivel */
-.level-selector {
+.difference-intro h1 {
+    margin: 0 0 0.35rem;
+    color: #4d2a9a;
+    font-size: clamp(1.45rem, 6vw, 2.15rem);
+}
+
+.difference-intro p {
+    margin: 0;
+}
+
+.level-selector, .controls, .end-actions {
     display: flex;
     justify-content: center;
-    margin-bottom: 2rem;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.55rem;
 }
 
-.level-btn {
-    padding: 0.8rem 1.5rem;
-    border: none;
-    border-radius: 50px;
-    background-color: #e0e0ff;
-    color: #4b0082;
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.3s ease;
+.level-selector {
+    margin-block: 1.1rem;
 }
 
-.level-btn:hover {
-    background-color: #d0d0ff;
-    transform: translateY(-2px);
+.game-board, .game-completed {
+    background: white;
+    border: 1px solid #e0d9f6;
+    border-radius: 1.1rem;
+    padding: clamp(0.65rem, 3vw, 1.6rem);
+    box-shadow: 0 10px 22px #34205c10;
 }
 
-.level-btn.active {
-    background-color: #9370db;
-    color: white;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-}
-
-/* Tablero de juego */
-.game-board {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: white;
-    border-radius: 15px;
-    padding: 2rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    margin-bottom: 2rem;
-}
-
-/* Contenedor del problema */
-.problem-container {
-    width: 100%;
-    margin-bottom: 2rem;
-}
-
-/* Visualización de números */
 .number-display {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    font-size: 2.5rem;
-    font-weight: bold;
-}
-
-.number {
-    width: 70px;
-    height: 70px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #f0f0ff;
-    border-radius: 15px;
-    color: #4b0082;
-}
-
-.operation {
-    color: #9370db;
-}
-
-.answer {
-    background-color: #ffe6e6;
-    border: 2px dashed #ff9999;
-}
-
-/* Representación visual con bloques */
-.visual-representation {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
+    gap: clamp(0.35rem, 2vw, 1rem);
+    font-size: clamp(1.5rem, 6vw, 2.4rem);
+    font-weight: 700;
     margin-bottom: 1rem;
 }
 
-.blocks-container {
+.number {
+    display: grid;
+    place-items: center;
+    width: clamp(2.25rem, 14vw, 4.2rem);
+    aspect-ratio: 1;
+    border-radius: 0.65rem;
+    background: #efeaff;
+}
+
+.number-display .answer {
+    padding: 0;
+    border: 2px dashed #ac78b4;
+    background: #fff6f8;
+    box-sizing: border-box;
+    font-size: inherit;
+}
+
+.visual-representation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(0.18rem, 1vw, 0.55rem);
+    margin-bottom: 1.2rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+.blocks-container, .hint-blocks {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
+    align-content: center;
     justify-content: center;
-    min-height: 80px;
-    min-width: 120px;
-    padding: 10px;
-    background-color: #f9f9f9;
-    border-radius: 10px;
-    border: 1px solid #e0e0ff;
+    gap: 0.2rem;
+    min-height: 3rem;
+    padding: 0.35rem;
+    border: 1px solid #ebe4fc;
+    border-radius: 0.55rem;
+    background: #f9f6ff;
 }
 
 .block {
-    width: 30px;
-    height: 30px;
-    border-radius: 5px;
-    background-color: #9370db;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: clamp(0.55rem, 2vw, 1.3rem);
+    aspect-ratio: 1;
+    border-radius: 0.2rem;
+    background: #7754c6;
 }
 
 .block.removed {
-    background-color: #ffcccc;
-    opacity: 0.5;
+    background: transparent;
+    border: 1px dashed #9d7295;
+    box-sizing: border-box;
+    animation: mark-block 240ms ease-out both;
 }
 
-.block.result {
-    background-color: #66bb6a;
+#secondNumberBlocks .block {
+    background: #b95b67;
 }
 
-.minus-sign, .equals-sign {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #9370db;
+#resultBlocks .block {
+    background: #288663;
+    animation: mark-block 240ms ease-out both;
 }
 
-/* Contenedor de entrada */
-.input-container {
-    width: 100%;
-    margin-bottom: 1.5rem;
+@keyframes mark-block {
+    from { opacity: 0; transform: scale(0.72); }
 }
 
-/* Teclado numérico */
 .number-pad {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(4, 1fr);
-    gap: 10px;
-    max-width: 300px;
-    margin: 0 auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.42rem;
+    max-width: 21rem;
+    margin-inline: auto;
+}
+
+:is(.num-btn, .check-btn, .clear-btn, .level-btn, .control-btn) {
+    min-height: 44px;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: #efe9ff;
+    color: #4d2a9a;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .num-btn {
-    padding: 1rem;
-    font-size: 1.5rem;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    background-color: #e0e0ff;
-    color: #4b0082;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    font-size: 1.15rem;
 }
 
-.num-btn:hover {
-    background-color: #d0d0ff;
-    transform: translateY(-2px);
+:is(.num-btn, .clear-btn, .level-btn):enabled:hover {
+    background: #e3d5ff;
 }
 
-.check-btn, .clear-btn {
-    grid-column: span 3;
-    padding: 0.8rem;
-    font-size: 1.2rem;
-    font-weight: bold;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.check-btn {
-    background-color: #66bb6a;
+:is(.check-btn, .level-btn.active, .control-btn) {
+    background: #6040bd;
     color: white;
 }
 
-.check-btn:hover {
-    background-color: #4caf50;
+:is(.check-btn, .control-btn):enabled:hover {
+    background: #472c94;
 }
 
-.clear-btn {
-    background-color: #ff9999;
-    color: white;
+:is(.num-btn, .check-btn, .clear-btn):disabled {
+    opacity: 0.48;
+    cursor: default;
 }
 
-.clear-btn:hover {
-    background-color: #ff7777;
-}
-
-/* Contenedor de retroalimentación */
 .feedback-container {
-    margin-bottom: 1.5rem;
-    min-height: 60px;
-}
-
-.feedback-message {
-    padding: 1rem;
-    border-radius: 10px;
+    min-height: 1.6em;
     text-align: center;
-    font-size: 1.2rem;
-    font-weight: bold;
-    display: none;
+    font-weight: 700;
+    margin: 0.6rem 0;
 }
 
-.feedback-message.correct {
-    background-color: #e6ffe6;
-    color: #4caf50;
-    border: 1px solid #4caf50;
-}
-
-.feedback-message.incorrect {
-    background-color: #ffe6e6;
-    color: #ff5252;
-    border: 1px solid #ff5252;
-}
-
-/* Controles */
-.controls {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.control-btn {
-    padding: 16px 32px;
-    font-size: 1.2rem;
-    border-radius: 10px;
-    border: none;
-    background: var(--primary-light, #6b89ff);
-    color: #fff;
-    margin-right: 12px;
-    transition: background 0.2s, transform 0.2s;
-    cursor: pointer;
-    min-width: 180px;
+.hint-dialog {
+    width: min(30rem, calc(100% - 3rem));
     box-sizing: border-box;
-}
-
-.control-btn:last-child {
-    margin-right: 0;
-}
-
-#nextBtn {
-    background-color: #9370db;
-    color: white;
-}
-
-#nextBtn:hover {
-    background-color: #8a62d9;
-}
-
-#hintBtn {
-    background-color: #ffd700;
-    color: #333;
-}
-
-#hintBtn:hover {
-    background-color: #ffc400;
-}
-
-/* Modal de pista */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.5);
-}
-
-.modal-content {
-    background-color: #fff;
-    margin: 10% auto;
-    padding: 2rem;
-    border-radius: 15px;
-    width: 80%;
-    max-width: 600px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    position: relative;
-    animation: slideIn 0.4s ease-out;
-}
-
-@keyframes slideIn {
-    from {
-        transform: translateY(-30px);
-        opacity: 0;
-    }
-    to {
-        transform: translateY(0);
-        opacity: 1;
-    }
-}
-
-.close-btn {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #aaa;
-    cursor: pointer;
-}
-
-.close-btn:hover {
-    color: #333;
-}
-
-.hint-content {
+    padding: clamp(1rem, 4vw, 1.6rem);
+    border: 1px solid #e3d7fc;
+    border-radius: 1rem;
     text-align: center;
+    color: #34205c;
 }
 
-.hint-animation {
-    height: 150px;
-    margin: 1rem 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+.hint-dialog::backdrop {
+    background: #261749a0;
 }
 
-/* Barra de progreso */
-.progress-container {
+.hint-dialog form {
     margin-top: 1rem;
 }
 
+.progress-container {
+    margin: 1rem auto 0;
+    max-width: 24rem;
+}
+
 .progress-bar {
-    height: 15px;
-    background-color: #e0e0ff;
-    border-radius: 10px;
+    height: 0.7rem;
+    border-radius: 0.6rem;
+    background: #e9e1f8;
     overflow: hidden;
-    margin-bottom: 0.5rem;
 }
 
 .progress-fill {
+    width: 0;
     height: 100%;
-    background-color: #9370db;
-    border-radius: 10px;
-    transition: width 0.3s ease;
+    background: #6844c5;
+    transition: width 220ms ease;
 }
 
-.progress-text {
+.progress-text, .game-completed {
     text-align: center;
-    color: #666;
-    font-size: 0.9rem;
 }
-
-.end-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    margin-top: 24px;
-}
-
-/* Estilos responsivos */
-@media (max-width: 768px) {
-    .game-container {
-        padding: 1.5rem;
-    }
-    
-    .game-title {
-        font-size: 2rem;
-    }
-    
-    .number-display {
-        font-size: 2rem;
-    }
-    
-    .number {
-        width: 60px;
-        height: 60px;
-    }
-    
-    .visual-representation {
-        flex-direction: column;
-    }
-    
-    .blocks-container {
-        min-width: 200px;
-    }
-}
-
-/* Estilos para el estado de juego completado */
-.game-completed {
-    background: linear-gradient(120deg, #f8f8ff 60%, #e0e0ff 100%);
-    border-radius: 18px;
-    box-shadow: 0 6px 32px rgba(98, 112, 219, 0.10);
-    padding: 2.5rem 1.5rem 2rem 1.5rem;
-    margin: 2rem auto 0 auto;
-    max-width: 500px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    animation: popIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
-}
-
-@keyframes popIn {
-    0% { transform: scale(0.8); opacity: 0; }
-    80% { transform: scale(1.05); opacity: 1; }
-    100% { transform: scale(1); }
-}
-
-.game-completed h2 {
-    color: #9370db;
-    font-size: 2.2rem;
-    margin-bottom: 0.7rem;
-    font-weight: bold;
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-}
-
-.game-completed h2::before {
-    content: "🎉";
-    font-size: 2.2rem;
-    margin-right: 0.3rem;
-    animation: bounce 1.2s infinite;
-}
-
-@keyframes bounce {
-    0%, 100% { transform: translateY(0);}
-    50% { transform: translateY(-8px);}
-}
-
-.game-completed p {
-    color: #4b0082;
-    font-size: 1.15rem;
-    margin-bottom: 1.5rem;
-    font-weight: 500;
-    letter-spacing: 0.2px;
-}
-
-.end-actions {
-    display: flex;
-    gap: 16px;
-    justify-content: center;
-    margin-top: 24px;
-}
-
-@media (max-width: 600px) {
-    .game-completed {
-        padding: 1.2rem 0.5rem 1.2rem 0.5rem;
-        max-width: 98vw;
-    }
-    .game-completed h2 {
-        font-size: 1.4rem;
-    }
-}
-

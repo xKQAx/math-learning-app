@@ -9,44 +9,13 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo">
-                    <i class="fas fa-calculator logo-icon"></i> MathPlay
-                </a>
-                <ul class="nav-links">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Games</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progress</a></li>
-                </ul>
-            </div>
-            <div class="navbar-right">
-                <% if (user) { %>
-                    <div class="user-info">
-                        <span class="user-name"><%= user.username %></span>
-                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
-                    </div>
-                <% } else { %>
-                    <div class="user-menu">
-                        <span class="user-name">Menú</span>
-                        <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="/login">Iniciar sesión</a>
-                            <a href="/register">Registrarse</a>
-                        </div>
-                    </div>
-                <% } %>
-            </div>
-        </nav>
-    </header>
+    <%- include('partials/navigation') %>
 
-    <main>
-        <section class="progress-summary" style="max-width: 900px; margin: 2.5rem auto 0 auto;">
+    <main class="progress-page">
+        <section class="progress-summary">
             <h1><i class="fas fa-chart-line"></i> Tu Progreso</h1>
             <p class="progress-intro">
-                ¡Bienvenido a tu panel de progreso! Aquí puedes ver todas las lecciones que has completado y los puntos que has ganado por tu esfuerzo.<br>
-                Cada lección suma puntos diferentes: <b>Subtraction</b> (+2), <b>Differences</b> (+3), <b>Number Friends</b> (+5).<br>
-                ¡Sigue aprendiendo y trata de conseguir los <span style="color:#ff8a00;font-weight:bold;">10 puntos</span>!
+                Completa las cuatro actividades para conseguir hasta <strong><%= maxPoints %> puntos</strong>.
             </p>
             <div class="progress-cards">
                 <div class="progress-card">
@@ -66,7 +35,7 @@
             </div>
         </section>
 
-        <section class="lessons" style="max-width: 900px; margin: 2rem auto;">
+        <section class="lessons">
             <h2><i class="fas fa-graduation-cap"></i> Lecciones Aprendidas</h2>
             <ul class="lessons-list">
                 <% if (completedLessons.length > 0) { %>
@@ -81,7 +50,7 @@
             </ul>
         </section>
 
-        <section class="actions" style="max-width: 900px; margin: 2rem auto;">
+        <section class="actions">
             <button id="reset-progress" class="reset-button" onclick="resetProgress()">
                 <i class="fas fa-redo"></i> Reiniciar Progreso
             </button>

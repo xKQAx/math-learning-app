@@ -7,20 +7,16 @@
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo"><i class="fas fa-calculator logo-icon"></i> MathPlay</a>
-                <ul class="nav-links">
-                    <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Juegos</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progreso</a></li>
-                </ul>
-            </div>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <a href="/" class="logo"><span class="brand-mark" aria-hidden="true">+</span> MathPlay</a>
+            <ul class="nav-links">
+                <li><a href="/" aria-current="page">Inicio</a></li>
+                <li><a href="/games">Juegos</a></li>
+                <li><a href="/progress">Progreso</a></li>
+            </ul>
             <div class="navbar-right">
                 <div id="user-menu" class="user-menu">
                     <div class="auth-buttons">
@@ -49,19 +45,19 @@
                 <div class="shape number">3</div>
             </div>
             
-            <div class="hero-banner animate__animated animate__fadeIn">
-                <div class="hero-content" data-aos="fade-right">
-                    <div class="badge animate__animated animate__bounceIn animate__delay-1s">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <div class="badge">
                         <span><i class="fas fa-award"></i> Recomendado por docentes</span>
                     </div>
-                    <h1 class="animate__animated animate__fadeInUp animate__delay-0.5s">Aprende matemáticas jugando con MathPlay</h1>
-                    <p class="subtitle animate__animated animate__fadeInUp animate__delay-0.7s">La forma más divertida para que los niños de 1º de primaria aprendan matemáticas</p>
-                    <div class="hero-actions animate__animated animate__fadeInUp animate__delay-1s">
+                    <h1 class="animate__animated">Aprende matemáticas jugando con MathPlay</h1>
+                    <p class="subtitle">La forma más divertida para que los niños de 1º de primaria aprendan matemáticas</p>
+                    <div class="hero-actions">
                         <a href="/register" class="action-button primary pulse-button">
                             <i class="fas fa-rocket"></i> Comenzar Gratis
                         </a>
                     </div>
-                    <div class="users-count animate__animated animate__fadeIn animate__delay-1.5s">
+                    <div class="users-count">
                         <div class="user-avatars">
                             <div class="user-avatar"></div>
                             <div class="user-avatar"></div>
@@ -70,7 +66,7 @@
                         <p>+5000 estudiantes aprendiendo</p>
                     </div>
                 </div>
-                <div class="hero-image" data-aos="fade-left">
+                <div class="hero-image">
                     <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Niños aprendiendo matemáticas" class="floating-animation">
                     <div class="math-symbols">
                         <span class="symbol">+</span>
@@ -81,10 +77,10 @@
                 </div>
             </div>            
             
-            <div class="features" data-aos="fade-up">
+            <div class="features">
                 <h2>¿Por qué elegir MathPlay?</h2>
                 <div class="features-grid">
-                    <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-card">
                         <div class="feature-icon">
                             <div class="icon-circle">
                                 <i class="fas fa-puzzle-piece"></i>
@@ -93,7 +89,7 @@
                         <h3>Aprendizaje Lúdico</h3>
                         <p>Juegos interactivos que enseñan conceptos matemáticos fundamentales de forma divertida.</p>
                     </div>
-                    <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-card">
                         <div class="feature-icon">
                             <div class="icon-circle">
                                 <i class="fas fa-chart-line"></i>
@@ -102,7 +98,7 @@
                         <h3>Seguimiento de Progreso</h3>
                         <p>Monitorea el avance de los estudiantes y las habilidades adquiridas en tiempo real.</p>
                     </div>
-                    <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-card">
                         <div class="feature-icon">
                             <div class="icon-circle">
                                 <i class="fas fa-medal"></i>
@@ -111,7 +107,7 @@
                         <h3>Sistema de Recompensas</h3>
                         <p>Motiva el aprendizaje continuo con medallas y puntos por cada logro alcanzado.</p>
                     </div>
-                    <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-card">
                         <div class="feature-icon">
                             <div class="icon-circle">
                                 <i class="fas fa-user-graduate"></i>
@@ -123,11 +119,11 @@
                 </div>
             </div>
             
-            <div class="games-preview-section" data-aos="fade-up">
+            <div class="games-preview-section">
                 <h2>Descubre nuestros juegos</h2>
                 <div class="games-preview">
                     <!-- Juego 1 -->
-                    <div class="preview-game-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="preview-game-card">
                         <div class="game-preview-image">
                             <img src="https://cdn-icons-png.flaticon.com/128/1048/1048953.png" alt="Juego de Sumas">
                             <div class="game-badge">Popular</div>
@@ -140,7 +136,7 @@
                     </div>
 
                     <!-- Juego 2 -->
-                    <div class="preview-game-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="preview-game-card">
                         <div class="game-preview-image">
                             <img src="https://cdn-icons-png.flaticon.com/128/1048/1048960.png" alt="Juego de Restas">
                             <div class="game-badge">Nuevo</div>
@@ -153,7 +149,7 @@
                     </div>
 
                     <!-- Juego 3 -->
-                    <div class="preview-game-card" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="preview-game-card">
                         <div class="game-preview-image">
                             <img src="https://cdn-icons-png.flaticon.com/128/1048/1048971.png" alt="Amigos Números">
                             <div class="game-badge">Recomendado</div>
@@ -167,7 +163,7 @@
                 </div>
             </div>
             
-            <div class="testimonials" data-aos="fade-up">
+            <div class="testimonials">
                 <h2>Lo que dicen las familias</h2>
                 <div class="testimonials-container">
                     <div class="testimonials-row">
@@ -237,11 +233,9 @@
                 </div>
             </div>
             
-            <div class="how-it-works" data-aos="fade-up">
+            <div class="how-it-works">
                 <h2>¿Cómo funciona?</h2>
-                <div class="how-it-works-slider-container">
-                    <button class="arrow-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
-                    <div class="how-it-works-slider">
+                <div class="how-it-works-grid">
                         <div class="how-it-works-step">
                             <div class="step-icon">
                                 <i class="fas fa-user-plus"></i>
@@ -263,12 +257,10 @@
                             <h3>Sigue el progreso</h3>
                             <p>Visualiza el avance y las áreas de mejora.</p>
                         </div>
-                    </div>
-                    <button class="arrow-btn next-btn"><i class="fas fa-chevron-right"></i></button>
                 </div>
             </div>
             
-            <div class="cta-section" data-aos="zoom-in">
+            <div class="cta-section">
                 <div class="cta-content">
                     <h2>¿Listo para comenzar la aventura matemática?</h2>
                     <p>Únete a miles de niños que ya están aprendiendo con MathPlay</p>
@@ -294,18 +286,10 @@
                 <div class="footer-logo">
                     <i class="fas fa-calculator logo-icon"></i> MathPlay
                 </div>
-                <div class="social-media">
-                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
-                </div>
             </div>
             <p>&copy; 2023 MathPlay - Aprendizaje de Matemáticas. Todos los derechos reservados.</p>
         </div>
     </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-    <script src="js/index.js"></script>
 </body>
 </html>

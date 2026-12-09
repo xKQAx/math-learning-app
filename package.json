@@ -13,10 +13,8 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "gsap": "^3.15.1",
     "mongodb": "~7.9.0",
-    "mongoose": "^9.13.3",
-    "p5": "^1.11.13"
+    "mongoose": "^9.13.3"
   },
   "keywords": [
     "math",

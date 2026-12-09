@@ -10,63 +10,23 @@
     
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo">
-                    <i class="fas fa-calculator logo-icon"></i> MathPlay
-                </a>
-                <ul class="nav-links">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Games</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progress</a></li>
-                </ul>
-            </div>
-            <div class="navbar-right">
-                <% if (user) { %>
-                    <div class="user-info">
-                        <span class="user-name"><%= user.username %></span>
-                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
-                    </div>
-                <% } else { %>
-                    <div class="user-menu">
-                        <span class="user-name">Menú</span>
-                        <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="/login">Iniciar sesión</a>
-                            <a href="/register">Registrarse</a>
-                        </div>
-                    </div>
-                <% } %>
-            </div>
-        </nav>
-    </header>
+    <%- include('partials/navigation') %>
 
-    <main>
-        <h1>Juegos Matemáticos</h1>
-        <p>Explora nuestras actividades interactivas para aprender matemáticas de forma divertida.</p>
-
-        <div class="games-container">
-            <!-- Contenedor 1 -->
-            <div class="game-card">
-                <h2>Restas con el Número 5</h2>
-                <p>Practica restas simples con el número 5 y mejora tus habilidades matemáticas.</p>
-                <a href="/subtraction" class="game-button">Ir a Restas</a>
-            </div>
-
-            <!-- Contenedor 2 -->
-            <div class="game-card">
-                <h2>Diferencias entre Números</h2>
-                <p>Aprende a calcular las diferencias entre números de forma interactiva.</p>
-                <a href="/differences" class="game-button">Ir a Diferencias</a>
-            </div>
-
-            <!-- Contenedor 3 -->
-            <div class="game-card">
-                <h2>Amigos Números</h2>
-                <p>Descubre los números amigos y cómo se relacionan entre sí.</p>
-                <a href="/numberFriends" class="game-button">Ir a Amigos Números</a>
-            </div>
-        </div>
+    <main class="games-page">
+        <h1>Juegos matemáticos</h1>
+        <p>Elige qué quieres practicar hoy.</p>
+        <ul class="games-container">
+            <% for (const [id, lesson] of lessons) { %>
+                <li>
+                    <a class="game-card" href="/<%= id %>">
+                        <span class="game-symbol" aria-hidden="true"><%= lesson.symbol %></span>
+                        <h2><%= lesson.title %></h2>
+                        <p><%= lesson.description %></p>
+                        <span class="game-action"><%= completedLessons.includes(id) ? 'Volver a jugar' : 'Jugar' %> <span aria-hidden="true">→</span></span>
+                    </a>
+                </li>
+            <% } %>
+        </ul>
     </main>
 
     <footer>

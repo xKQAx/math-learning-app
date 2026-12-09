@@ -1,0 +1,28 @@
+<header class="site-header">
+    <nav class="navbar" aria-label="Navegación principal">
+        <a class="logo" href="/"><span class="brand-mark" aria-hidden="true">+</span> MathPlay</a>
+        <ul class="nav-links">
+            <% for (const [href, title, active] of [
+                ['/', 'Inicio', currentPath === '/loggedhome'],
+                ['/games', 'Juegos', ['/games', '/practice', '/subtraction', '/differences', '/numberfriends'].includes(currentPath)],
+                ['/progress', 'Progreso', currentPath === '/progress']
+            ]) { %>
+                <li><a href="<%= href %>"<% if (active) { %> aria-current="<%= currentPath === href || href === '/' ? 'page' : 'location' %>"<% } %>><%= title %></a></li>
+            <% } %>
+        </ul>
+        <div class="navbar-right">
+            <% if (user) { %>
+                <div class="user-info">
+                    <span class="user-name"><%= user.username %></span>
+                    <form action="/logout" method="post">
+                        <button class="logout-button" type="submit">Cerrar sesión</button>
+                    </form>
+                </div>
+            <% } else if (currentPath === '/login') { %>
+                <a class="nav-account-link" href="/register">Registrarse</a>
+            <% } else { %>
+                <a class="nav-account-link" href="/login">Iniciar sesión</a>
+            <% } %>
+        </div>
+    </nav>
+</header>

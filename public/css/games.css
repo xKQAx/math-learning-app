@@ -1,57 +1,78 @@
-/* Contenedor principal */
+.games-page {
+    width: min(100% - 2rem, 68rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem) 0;
+}
+
+.games-page h1 {
+    font-size: clamp(2rem, 5vw, 3.15rem);
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+}
+
+.games-page > p {
+    margin: 0;
+}
+
 .games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+    margin: 1.75rem 0 0;
+}
+
+.games-container li {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    margin: 20px auto;
-    max-width: 1200px;
+    min-width: 0;
 }
 
-/* Tarjetas de los juegos */
 .game-card {
-    background-color: #f7f7fe;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    text-align: center;
-    width: 300px;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.game-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Títulos de las tarjetas */
-.game-card h2 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
-    color: var(--primary-color);
-}
-
-/* Botones de las tarjetas */
-.game-button {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 10px 20px;
-    font-size: 1rem;
-    color: white;
-    background-color: var(--primary-color);
-    border: none;
-    border-radius: 5px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.35rem;
+    border: 1px solid #e0d9f6;
+    border-radius: 1.2rem;
+    background: #fff;
+    box-shadow: 0 8px 22px #34205c0c;
+    color: #34205c;
     text-decoration: none;
-    transition: background-color 0.3s;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-.game-button:hover {
-    background-color: var(--accent-color);
+.game-card:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+    border-color: #876de5;
+    box-shadow: 0 12px 24px #34205c20;
 }
 
-.logo-icon {
-    font-size: 1.5rem;
-    margin-right: 8px;
-    color: inherit; /* Asegura que el color del ícono coincida con el texto */
+.game-symbol {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.85rem;
+    background: #efeaff;
+    color: #5233aa;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.game-card h2 {
+    margin: 0.8rem 0 0.3rem;
+    font-size: 1.2rem;
+    line-height: 1.25;
+}
+
+.game-card p {
+    margin: 0 0 1rem;
+}
+
+.game-action {
+    margin-top: auto;
+    color: #5533ad;
+    font-weight: 700;
 }

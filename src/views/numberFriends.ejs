@@ -10,36 +10,7 @@
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo">
-                    <i class="fas fa-calculator logo-icon"></i> MathPlay
-                </a>
-                <ul class="nav-links">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Games</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progress</a></li>
-                </ul>
-            </div>
-            <div class="navbar-right">
-                <% if (user) { %>
-                    <div class="user-info">
-                        <span class="user-name"><%= user.username %></span>
-                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
-                    </div>
-                <% } else { %>
-                    <div class="user-menu">
-                        <span class="user-name">Menú</span>
-                        <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="/login">Iniciar sesión</a>
-                            <a href="/register">Registrarse</a>
-                        </div>
-                    </div>
-                <% } %>
-            </div>
-        </nav>
-    </header>
+    <%- include('partials/navigation') %>
 
     <main>
     <nav class="breadcrumb">
@@ -47,7 +18,7 @@
         <span class="breadcrumb-separator">/</span>
         <a href="/games"><i class="fas fa-dice"></i> Juegos</a>
         <span class="breadcrumb-separator">/</span>
-        <span>Number Friends</span>
+        <span>Amigos Números</span>
     </nav>
 
         <div class="game-container">
@@ -56,10 +27,7 @@
                 ¡Amigos Números!
             </h1>
             <p class="game-description intro-lead">
-                Descubre cómo los números pueden ser <span class="highlight">amigos</span> y ayudarse entre sí para formar nuevos resultados.<br>
-                Elige el número correcto para completar la suma y observa cómo se unen.<br>
-                Usa tu lógica y diviértete encontrando todas las combinaciones posibles.<br>
-                Cuando termines todos los niveles, haz clic en <b>Completar Lección</b> para guardar tu progreso.
+                Encuentra el número que falta en cada suma. Resuelve cinco ejercicios por nivel.
             </p>
             
             <div id="game-intro" class="game-section">
@@ -100,17 +68,17 @@
                 <button id="start-game" class="btn-primary">¡Jugar Ahora!</button>
             </div>
             
-            <div id="game-play" class="game-section" style="display:none;">
+            <div id="game-play" class="game-section" hidden>
                 <div class="level-info">
                     <span class="level-label">Nivel: </span>
                     <span id="current-level">1</span>
-                    <div class="progress-container">
+                    <div id="friend-progress" class="progress-container" role="progressbar" aria-label="Sumas resueltas en este nivel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
                         <div id="level-progress" class="progress-bar"></div>
                     </div>
                 </div>
                 
                 <div id="problem-container" class="problem-container">
-                    <div id="first-number" class="number-character draggable">
+                    <div id="first-number" class="number-character">
                         <div class="character-face">
                             <div class="eyes">
                                 <div class="eye"></div>
@@ -144,26 +112,22 @@
                     </div>
                 </div>
                 
-                <p class="game-instruction">¿Qué número es amigo del <span id="first-number-text">5</span> para llegar a <span id="result-number-text">10</span>?</p>
+                <p class="game-instruction" id="friend-question" tabindex="-1">¿Qué número es amigo del <span id="first-number-text">5</span> para llegar a <span id="result-number-text">10</span>?</p>
                 
                 <div id="number-options" class="number-options">
                     <!-- Los números para elegir se generarán dinámicamente con JavaScript -->
                 </div>
                 
-                <div id="result-feedback" class="result-feedback"></div>
+                <p id="result-feedback" class="result-feedback" role="status"></p>
                 
-                <button id="next-problem" class="btn-primary" style="display:none;">Siguiente Problema</button>
+                <button id="next-problem" class="btn-primary" hidden>Siguiente problema</button>
             </div>
             
-            <div id="game-end" class="game-section" style="display:none;">
+            <div id="game-end" class="game-section" hidden>
                 <h2>¡Felicidades!</h2>
-                <div id="stars-container" class="stars-container">
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                    <i class="fas fa-star"></i>
-                </div>
+                <div id="stars-container" class="stars-container" aria-hidden="true"><span>★</span><span>★</span><span>★</span></div>
                 <p>Has completado todos los niveles de Amigos Números.</p>
-                <p>Tu puntuación: <span id="final-score">0</span> de <span id="total-problems">10</span></p>
+                <p>Acertaste al primer intento en <span id="final-score">0</span> de <span id="total-problems">25</span> sumas.</p>
                 <div class="action-buttons">
                     <button id="play-again" class="btn-primary">Jugar de Nuevo</button>
                     <button id="go-home" class="btn-secondary" data-complete-lesson="numberFriends">Completar Lección</button>

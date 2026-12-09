@@ -32,6 +32,7 @@ async function start() {
 
     app.set('view engine', 'ejs');
     app.set('views', path.join(__dirname, 'src', 'views'));
+    app.locals.maxPoints = Array.from(lessons.values()).reduce((sum, lesson) => sum + lesson.points, 0);
 
     app.use((req, res, next) => {
         res.set('X-Content-Type-Options', 'nosniff');
@@ -44,8 +45,6 @@ async function start() {
     for (const directory of ['css', 'js']) {
         app.use('/' + directory, express.static(path.join(__dirname, 'public', directory)));
     }
-    app.get('/vendor/p5.min.js', (req, res) => res.sendFile(require.resolve('p5/lib/p5.min.js')));
-    app.get('/vendor/gsap.min.js', (req, res) => res.sendFile(require.resolve('gsap/dist/gsap.min.js')));
     app.use(express.urlencoded({ extended: false, limit: '16kb' }));
     app.use(express.json({ limit: '16kb' }));
     app.use(session({
@@ -62,6 +61,7 @@ async function start() {
     }));
     app.use((req, res, next) => {
         res.locals.user = req.session.user || null;
+        res.locals.currentPath = req.path.toLowerCase().replace(/\/$/, '') || '/';
         res.set('Cache-Control', 'no-store');
         next();
     });
@@ -76,23 +76,24 @@ async function start() {
     app.use(authRoutes);
     app.use(progressRoutes);
 
-    for (const page of ['practice', 'numberFriends', 'subtraction', 'differences', 'games']) {
+    for (const page of ['practice', 'numberFriends', 'subtraction', 'differences']) {
         app.get('/' + page, isAuthenticated, (req, res) => res.render(page));
     }
 
-    app.get(['/progress', '/loggedHome'], isAuthenticated, async (req, res, next) => {
-        const user = await User.findById(req.session.user._id).select('username completedLessons');
-        if (!user) {
-            return req.session.destroy(error => {
-                if (error) return next(error);
-                res.clearCookie('connect.sid').redirect('/login');
-            });
-        }
-        const completedLessons = user.completedLessons || [];
-        const points = completedLessons.reduce((sum, id) => sum + (lessons.get(id)?.points || 0), 0);
-        const view = req.path.toLowerCase().startsWith('/progress') ? 'progress' : 'loggedHome';
-        res.render(view, { user, completedLessons, lessons, points });
-    });
+    for (const view of ['progress', 'loggedHome', 'games']) {
+        app.get('/' + view, isAuthenticated, async (req, res, next) => {
+            const user = await User.findById(req.session.user._id).select('username completedLessons');
+            if (!user) {
+                return req.session.destroy(error => {
+                    if (error) return next(error);
+                    res.clearCookie('connect.sid').redirect('/login');
+                });
+            }
+            const completedLessons = user.completedLessons || [];
+            const points = completedLessons.reduce((sum, id) => sum + (lessons.get(id)?.points || 0), 0);
+            res.render(view, { user, completedLessons, lessons, points });
+        });
+    }
 
     app.use((error, req, res, next) => {
         if (res.headersSent) return next(error);

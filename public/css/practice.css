@@ -1,0 +1,142 @@
+.practice-page {
+    width: min(100% - 2rem, 43rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3rem) 0;
+}
+
+.practice-intro {
+    margin-bottom: 1.5rem;
+}
+
+.practice-intro h1 {
+    font-size: clamp(1.8rem, 5vw, 2.75rem);
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+}
+
+.practice-card {
+    padding: clamp(1rem, 5vw, 2.4rem);
+    border: 1px solid #e3daf9;
+    border-radius: 1.3rem;
+    background: #fff;
+    box-shadow: 0 12px 32px #34205c12;
+    text-align: center;
+}
+
+.practice-progress {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.practice-progress p {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+}
+
+.practice-progress progress {
+    width: 100%;
+    height: 0.75rem;
+    display: block;
+    accent-color: #6845cb;
+}
+
+.practice-equation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 1.2rem;
+    font-size: clamp(1.4rem, 7vw, 2.2rem);
+    font-weight: 700;
+}
+
+.practice-equation input {
+    box-sizing: border-box;
+    width: 4.3rem;
+    min-height: 3.1rem;
+    padding: 0.25rem;
+    border: 2px solid #ae9bdc;
+    border-radius: 0.65rem;
+    text-align: center;
+    font-size: inherit;
+}
+
+.practice-button {
+    padding: 0.7rem 1.1rem;
+    min-height: 44px;
+    border: 0;
+    border-radius: 0.7rem;
+    background: #5836ba;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms ease;
+}
+
+.practice-button:hover {
+    background: #43288f;
+}
+
+#practice-feedback,
+#feedback {
+    min-height: 1.6em;
+    margin: 0.75rem 0;
+}
+
+.practice-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.subtraction-circles {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+    max-width: 22rem;
+    margin: 0 auto;
+}
+
+.subtraction-circle {
+    width: min(100%, 3.9rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    border: 2px solid #5333a4;
+    border-radius: 50%;
+    background: #7554d4;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.subtraction-circle.hinted {
+    border-color: #99690b;
+    background: #ffd979;
+}
+
+.subtraction-circle:disabled {
+    background: transparent;
+    opacity: 0.45;
+    border-style: dashed;
+    cursor: default;
+}
+
+.practice-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.practice-tools button {
+    min-height: 44px;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid #d8cbf0;
+    border-radius: 0.6rem;
+    background: #f3efff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#result {
+    font-size: 1.2rem;
+    font-weight: 700;
+}

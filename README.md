@@ -15,7 +15,6 @@ The Math Learning App is an interactive web application designed to help first-g
 - **Frontend**: HTML, CSS, browser JavaScript, and EJS templates.
 - **Backend**: Node.js with Express for server-side logic and API management.
 - **Database**: MongoDB for users, sessions, and progress.
-- **Libraries**: p5.js and GSAP for interactive exercises and animations.
 
 ## Project Structure
 ```

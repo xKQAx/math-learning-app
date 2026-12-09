@@ -113,7 +113,7 @@
     font-size: 2.5rem;
     font-weight: bold;
     color: #333;
-    margin-top: 15px;
+    margin-top: 30px;
 }
 
 .plus-sign, .equals-sign {
@@ -150,6 +150,7 @@
     width: 60px;
     height: 60px;
     background-color: #ffd166;
+    border: 2px solid transparent;
     border-radius: 12px;
     display: flex;
     justify-content: center;
@@ -162,7 +163,7 @@
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
 
-.number-option:hover {
+.number-option:enabled:hover {
     transform: scale(1.1);
     background-color: #ffbe3d;
 }
@@ -170,6 +171,16 @@
 .number-option.selected {
     background-color: #06d6a0;
     transform: scale(1.1);
+}
+
+.number-option.tried {
+    background: #faf0f1;
+    border-color: #c65970;
+    color: #79263a;
+}
+
+.number-option:disabled {
+    cursor: default;
 }
 
 /* Estilos para el sistema de nivel y progreso */
@@ -212,16 +223,16 @@
     text-align: center;
     font-size: 1.3rem;
     font-weight: bold;
-    height: 40px;
+    min-height: 2.5rem;
     margin: 15px 0;
 }
 
 .correct-answer {
-    color: #06d6a0;
+    color: #176441;
 }
 
 .wrong-answer {
-    color: #ef476f;
+    color: #9e263e;
 }
 
 /* Estrellas y puntuación final */
@@ -231,11 +242,20 @@
     margin: 20px 0;
 }
 
-.stars-container .fa-star {
+.stars-container span {
     font-size: 3rem;
-    color: #ffd166;
+    color: #c0b8ce;
     margin: 0 10px;
     filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.15));
+}
+
+.stars-container .earned {
+    color: #946100;
+    animation: bounce 420ms ease both;
+}
+
+#game-play.solved #result-number {
+    animation: bounce 420ms ease both;
 }
 
 /* Botones */
@@ -341,17 +361,43 @@
 }
 
 @media (max-width: 480px) {
+    .game-container {
+        padding: 0.6rem;
+    }
+
     .game-section {
         padding: 15px;
     }
     
     .number-character {
-        width: 60px;
-        height: 80px;
+        width: clamp(2.75rem, 16vw, 3.75rem);
+        height: 75px;
+        margin: 0;
+    }
+
+    .plus-sign, .equals-sign {
+        margin: 0 0.2rem;
+        font-size: 1.5rem;
     }
     
     .character-body {
         font-size: 1.8rem;
+        margin-top: 27px;
+    }
+
+    .character-face {
+        top: 7px;
+    }
+
+    .mouth {
+        height: 7px;
+        margin-top: 3px;
+    }
+
+    .game-title {
+        font-size: 1.6rem;
+        line-height: 1.25;
+        margin-top: 0.6rem;
     }
     
     .action-buttons {

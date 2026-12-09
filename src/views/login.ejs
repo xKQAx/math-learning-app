@@ -9,36 +9,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo">
-                    <i class="fas fa-calculator logo-icon"></i> MathPlay
-                </a>
-                <ul class="nav-links">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Juegos</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progreso</a></li>
-                </ul>
-            </div>
-            <div class="navbar-right">
-                <% if (user) { %>
-                    <div class="user-info">
-                        <span class="user-name"><%= user.username %></span>
-                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
-                    </div>
-                <% } else { %>
-                    <div class="user-menu">
-                        <span class="user-name">Menú</span>
-                        <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="/login">Iniciar sesión</a>
-                            <a href="/register">Registrarse</a>
-                        </div>
-                    </div>
-                <% } %>
-            </div>
-        </nav>
-    </header>
+    <%- include('partials/navigation') %>
     
     <main class="login-container">
         <div class="login-form-wrapper">

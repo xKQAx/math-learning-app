@@ -7,39 +7,9 @@
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/differences.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/js/all.min.js"></script>
-    <script src="/vendor/gsap.min.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="navbar-left">
-                <a href="/" class="logo">
-                    <i class="fas fa-calculator logo-icon"></i> MathPlay
-                </a>
-                <ul class="nav-links">
-                    <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
-                    <li><a href="/games"><i class="fas fa-dice"></i> Games</a></li>
-                    <li><a href="/progress"><i class="fas fa-star"></i> Progress</a></li>
-                </ul>
-            </div>
-            <div class="navbar-right">
-                <% if (user) { %>
-                    <div class="user-info">
-                        <span class="user-name"><%= user.username %></span>
-                        <form action="/logout" method="post"><button class="logout-button" type="submit">Cerrar sesión</button></form>
-                    </div>
-                <% } else { %>
-                    <div class="user-menu">
-                        <span class="user-name">Menú</span>
-                        <div class="dropdown-menu" id="dropdown-menu">
-                            <a href="/login">Iniciar sesión</a>
-                            <a href="/register">Registrarse</a>
-                        </div>
-                    </div>
-                <% } %>
-            </div>
-        </nav>
-    </header>
+    <%- include('partials/navigation') %>
     <main>
     <nav class="breadcrumb">
         <a href="/loggedHome"><i class="fas fa-home"></i> Inicio</a>
@@ -48,29 +18,19 @@
         <span class="breadcrumb-separator">/</span>
         <span>Diferencias</span>
     </nav>
-    <div class="intro-section">
-        <h1>
-            <span class="intro-emoji">➖</span>
-            ¡Aprende a Restar!
-        </h1>
-        <p class="intro-lead">
-            Descubre el mundo de las restas de forma <span class="highlight">visual</span> y <span class="highlight">divertida</span>.
-            Observa los bloques de colores para entender cómo se quitan cantidades y cuántos quedan.
-        </p>
-        <ul class="intro-tips">
-            <li>🔢 Usa el teclado numérico para ingresar tu respuesta.</li>
-            <li>✅ Presiona <b>Comprobar</b> para saber si tu respuesta es correcta.</li>
-            <li>🏆 ¡Cuando termines todos los niveles, haz clic en Completar Lección para guardar tu progreso.!</li>
-        </ul>
+    <div class="intro-section difference-intro">
+        <h1>Diferencias entre números</h1>
+        <p>Elige un nivel y resuelve diez restas. Usa los bloques o pide una pista.</p>
     </div>
         
-        <div class="level-selector">
-            <button class="level-btn active" data-level="1">Nivel 1</button>
-            <button class="level-btn" data-level="2">Nivel 2</button>
-            <button class="level-btn" data-level="3">Nivel 3</button>
+        <div class="level-selector" role="group" aria-label="Nivel de dificultad">
+            <button class="level-btn active" data-level="1" aria-pressed="true">Nivel 1</button>
+            <button class="level-btn" data-level="2" aria-pressed="false">Nivel 2</button>
+            <button class="level-btn" data-level="3" aria-pressed="false">Nivel 3</button>
         </div>
-        
-        <div class="game-board">
+
+        <div id="differencePlay">
+        <div class="game-board" tabindex="-1" aria-label="Ejercicio de diferencias">
             <div class="problem-container">
                 <div class="number-display">
                     <div id="firstNumber" class="number">8</div>
@@ -80,7 +40,7 @@
                     <div id="answer" class="number answer">?</div>
                 </div>
                 
-                <div class="visual-representation">
+                <div class="visual-representation" aria-hidden="true">
                     <div id="firstNumberBlocks" class="blocks-container">
                         <!-- Bloques del primer número -->
                     </div>
@@ -113,41 +73,39 @@
             </div>
         </div>
         
-        <div class="feedback-container">
-            <div id="correctMessage" class="feedback-message correct">
-                <i class="fas fa-check-circle"></i> ¡Muy bien! ¡Lo has conseguido!
-            </div>
-            <div id="incorrectMessage" class="feedback-message incorrect">
-                <i class="fas fa-times-circle"></i> Inténtalo de nuevo
-            </div>
-        </div>
+        <p id="differenceFeedback" class="feedback-container" role="status"></p>
         
         <div class="controls">
-            <button id="nextBtn" class="control-btn">Siguiente <i class="fas fa-arrow-right"></i></button>
+            <button id="nextBtn" class="control-btn" hidden>Siguiente</button>
             <button id="hintBtn" class="control-btn">Pista <i class="fas fa-lightbulb"></i></button>
         </div>
-        
-        <div id="hintModal" class="modal">
-            <div class="modal-content">
-                <span class="close-btn">&times;</span>
-                <h2>¡Aquí tienes una pista!</h2>
-                <div id="hintContent" class="hint-content">
-                    <p>Cuenta cuántos bloques quedan cuando quitas los bloques del segundo número de los bloques del primer número.</p>
-                    <div class="hint-animation">
-                        <!-- Animación de la pista -->
-                    </div>
-                </div>
-            </div>
-        </div>
-        
+
+        <dialog id="hintModal" class="hint-dialog" aria-labelledby="hintTitle">
+            <h2 id="hintTitle">Cuenta los bloques que quedan</h2>
+            <p id="hintText"></p>
+            <div id="hintBlocks" class="hint-blocks" aria-hidden="true"></div>
+            <form method="dialog">
+                <button class="control-btn" autofocus>Cerrar pista</button>
+            </form>
+        </dialog>
+
         <div class="progress-container">
-            <div class="progress-bar">
-                <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+            <div id="differenceProgress" class="progress-bar" role="progressbar" aria-label="Restas resueltas" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                <div id="progressFill" class="progress-fill"></div>
             </div>
-            <div class="progress-text">Problema <span id="currentProblem">1</span> de <span id="totalProblems">10</span></div>
+            <div class="progress-text">Problema <span id="currentProblem">1</span> de 10</div>
+        </div>
         </div>
 
-        <p role="status" data-progress-status></p>
+        <section id="differenceEnd" class="game-completed" hidden>
+            <h2>¡Felicidades!</h2>
+            <p>Has completado las diez restas.</p>
+            <div class="end-actions">
+                <button id="playAgainBtn" class="control-btn">Jugar de nuevo</button>
+                <button id="finishLessonButton" data-complete-lesson="differences" class="control-btn">Finalizar lección</button>
+            </div>
+            <p role="status" data-progress-status></p>
+        </section>
     </main>
 
     <script src="/js/differences.js"></script>
